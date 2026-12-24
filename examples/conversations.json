@@ -1,0 +1,190 @@
+[
+  {
+    "id": "personal",
+    "name": "个人远程办公",
+    "caption": "Personal mailbox",
+    "task": "MP-0104",
+    "project": "潮汐观测周报",
+    "scope": "主人从手机补充要求，MailPilot 把结果发回同一邮件串。",
+    "note": "An owner revises a report from a phone. The result stays in the same thread.",
+    "account": "mei@example.com",
+    "subject": "[MailPilot] 潮汐观测周报 · MP-0104",
+    "lang": "zh",
+    "messages": [
+      {
+        "time": "09:12",
+        "sender": "mei@example.com",
+        "body": "把本周观测表整理成一页 PDF，保留原始数据，再给我一份英文摘要。"
+      },
+      {
+        "time": "09:13",
+        "kind": "ack",
+        "title": "已收到周报要求",
+        "body": "我会保留原表，另存一页中文周报和英文摘要。",
+        "hint": ""
+      },
+      {
+        "time": "09:22",
+        "kind": "delivery",
+        "version": "v1",
+        "title": "周报和英文摘要已整理好",
+        "body": "周报列出了 7 个观测点。周三缺失的两条记录已标为空缺，平均值按实际观测次数计算。",
+        "files": [{"name": "潮汐周报.pdf", "size": 513024}, {"name": "Tidal-summary.pdf", "size": 304896}],
+        "device": "书房电脑"
+      }
+    ]
+  },
+  {
+    "id": "guest",
+    "name": "朋友参与设计",
+    "caption": "Guest collaboration",
+    "task": "MP-0207",
+    "project": "栖桥读书亭",
+    "scope": "受邀朋友先收到初版，再补充板厚要求。新版发出后，朋友仍可在原邮件串索取初版。",
+    "note": "A collaborator revises the material thickness and asks for the original files again.",
+    "account": "lin@example.org",
+    "subject": "[MailPilot] 栖桥读书亭 · MP-0207",
+    "lang": "zh",
+    "messages": [
+      {
+        "time": "13:00",
+        "kind": "welcome",
+        "task": null,
+        "level": 2,
+        "title": "一起完成读书亭的拼装模型",
+        "body": "林同学，请帮忙核对读书亭的拼装模型和切割图纸。今天 18:00（北京时间）前可以在这里提出修改。"
+      },
+      {
+        "time": "13:01",
+        "sender": "lin@example.org",
+        "body": "请先把现有的 1∶100 模型导出成 PDF。"
+      },
+      {
+        "time": "13:03",
+        "kind": "delivery",
+        "task": "MP-0206",
+        "version": "v1",
+        "title": "读书亭模型初版",
+        "body": "附件是按 1 mm 板材绘制的拼装图，比例为 1∶100。",
+        "files": [{"name": "读书亭_拼装图_v1.pdf", "size": 1014730}]
+      },
+      {
+        "time": "13:04",
+        "sender": "lin@example.org",
+        "body": "麻烦把上次的 1∶100 模型改成可以激光切割的拼装版。"
+      },
+      {
+        "time": "13:05",
+        "kind": "question",
+        "title": "这次用多厚的木板？",
+        "body": "板厚会影响插槽宽度和底座的连接方式。请按实际购买的规格选择。",
+        "options": ["1 mm，沿用上版材料", "2 mm，重新计算全部插槽", "其他厚度，请注明尺寸"],
+        "hint": "直接回复选项或实测厚度即可。"
+      },
+      {
+        "time": "13:12",
+        "sender": "lin@example.org",
+        "body": "B，木板实测 2 mm。入口加一块可以拆下来的遮雨板。"
+      },
+      {
+        "time": "13:13",
+        "kind": "ack",
+        "title": "收到，改用 2 mm 板材",
+        "body": "我会重算插槽，并把入口遮雨板做成可拆卸构件。",
+        "hint": ""
+      },
+      {
+        "time": "13:28",
+        "kind": "progress",
+        "title": "主体构件已完成排版",
+        "body": "本轮已工作 15 分钟，入口遮雨板正在做干涉检查。",
+        "sections": [{"heading": "已完成", "lines": ["24 块主体构件已编号", "插槽按 2 mm 重新生成"]}, {"heading": "接下来", "lines": ["检查遮雨板的拆卸空间，导出裁切文件和拼装图。"]}],
+        "hint": "如果切割设备有指定切缝补偿值，请直接回复。"
+      },
+      {
+        "time": "13:37",
+        "kind": "delivery",
+        "version": "v2",
+        "title": "2 mm 拼装版已完成",
+        "body": "新增的可拆遮雨板标为 C-25。先看拼装图，完整压缩包中有模型、裁切图和构件清单。",
+        "sections": [{"heading": "制作前", "lines": ["图纸保留名义尺寸，请根据设备切缝试切一个插槽。"]}],
+        "files": [{"name": "读书亭_拼装图_v2.pdf", "size": 1220180}, {"name": "读书亭_2mm_v2.zip", "size": 8439183}],
+        "hint": "需要上次的 1 mm 版本时，回复“重发第一版”。"
+      },
+      {
+        "time": "13:42",
+        "sender": "lin@example.org",
+        "body": "请重发第一版拼装图，我想对比插槽位置。"
+      },
+      {
+        "time": "13:43",
+        "kind": "reply",
+        "task": "MP-0206",
+        "version": "v1",
+        "body": "附件是第一次发送的 1 mm 拼装图。需要切割 2 mm 板材时，请用第二版。",
+        "files": [{"name": "读书亭_拼装图_v1.pdf", "size": 1014730}]
+      },
+      {
+        "time": "17:45",
+        "kind": "status",
+        "task": null,
+        "expiry": true,
+        "body": "今天 18:00（北京时间）停止接收新请求。已接收的任务将继续处理。"
+      }
+    ]
+  },
+  {
+    "id": "group",
+    "name": "多人协作与交接",
+    "caption": "Group thread & handoff",
+    "task": "MP-0309",
+    "project": "Harbour pop-up",
+    "scope": "主人允许两位协作者共同查看展签。英文群组收取成果，中文总结单独发给主人。",
+    "note": "Two invited collaborators share a group thread. The owner receives a separate handoff in Chinese.",
+    "account": "alex@example.org, sam@example.org",
+    "subject": "[MailPilot] Harbour pop-up · MP-0309",
+    "lang": "en",
+    "messages": [
+      {
+        "time": "16:11",
+        "sender": "alex@example.org",
+        "body": "Could you replace the preview captions with the final copy and export a print sheet?"
+      },
+      {
+        "time": "16:12",
+        "sender": "sam@example.org",
+        "body": "One correction before export. The third photograph is from 1974, not 1973."
+      },
+      {
+        "time": "16:13",
+        "kind": "ack",
+        "title": "I’ll include both edits",
+        "body": "I’ll use the approved captions and change the third date to 1974 before export.",
+        "hint": ""
+      },
+      {
+        "time": "16:22",
+        "kind": "delivery",
+        "version": "v3",
+        "title": "The six captions are ready for print",
+        "body": "The third caption now reads 1974. The sheet fits A3 paper with crop marks around each card.",
+        "files": [{"name": "Harbour-captions-v3.pdf", "size": 2082264}],
+        "hint": "Print at actual size. Reply here if any caption needs another edit."
+      },
+      {
+        "time": "17:00",
+        "kind": "summary",
+        "level": 4,
+        "task": null,
+        "counts": {"received": 4, "done": 3, "files": 3, "approvals": 0},
+        "to": "mei@example.com",
+        "lang": "zh",
+        "subject": "[MailPilot] 主人交接 · MP-0309",
+        "title": "港口展的协作已结束",
+        "body": "两位协作者已收到第三版展签。6 张展签已采用定稿，第三张照片的年份改为 1974。",
+        "sections": [{"heading": "归档", "lines": ["已交付 Harbour-captions-v3.pdf", "没有待确认事项"]}],
+        "hint": "如需继续修改，可以重新开启本项目的协作。"
+      }
+    ]
+  }
+]

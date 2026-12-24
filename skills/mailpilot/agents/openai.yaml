@@ -1,0 +1,4 @@
+interface:
+  display_name: "MailPilot for Codex"
+  short_description: "Continue a Codex project by email or invite a collaborator"
+  default_prompt: "Use $mailpilot to set up email collaboration for this Codex conversation."

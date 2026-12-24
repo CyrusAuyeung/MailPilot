@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$subject</title>
+  <style>
+    @media screen and (max-width:480px) {
+      .mp-frame { padding:8px 4px !important }
+      .mp-panel { padding:15px !important }
+      .mp-panel h1 { font-size:21px !important }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f4f7;color:#172d3b;font:16px/1.6 'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;-webkit-text-size-adjust:100%">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">$category</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">$context</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">$title</h1>
+        <div style="line-height:1.7;color:#314959">$body</div>
+        $details
+        <div style="margin-top:16px;font-size:15px;color:#416273">$hint</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">$footer</td></tr>
+    </table>
+  </td></tr></table>
+</body>
+</html>

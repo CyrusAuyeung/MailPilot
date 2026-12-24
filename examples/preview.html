@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MailPilot · 邮件示例</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#183846;font:16px/1.55 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+header{background:#112e3d;color:#fff}header>div,main{margin:auto;width:min(100% - 32px,1010px)}
+header>div{padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1{margin:0;font-size:30px;letter-spacing:-1px}h1 span{color:#7be2c5}header p{font-size:13px;color:#d6e7ee;margin:0}
+main{padding:22px 0 50px}.tabs{display:flex;gap:9px;margin-bottom:26px}label{flex:1;background:#fff;padding:13px 18px;
+border-radius:10px;cursor:pointer;box-shadow:0 2px 4px #0f324709;font-weight:600}label small{font-weight:400;display:block}
+label:hover{color:#006348}input{position:absolute;opacity:0;width:1px;height:1px}.scene{display:none}
+:checked#personal~.tabs label[for=personal],:checked#guest~.tabs label[for=guest],:checked#group~.tabs label[for=group]{
+background:#0b6758;color:#fff}input:focus-visible~.tabs{outline:3px solid #3393c8}
+#personal:checked~.personal,#guest:checked~.guest,#group:checked~.group{
+display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+aside{position:sticky;top:16px}aside p{margin:10px 0;color:#38596b}aside h2{font-size:26px;margin:2px 0 16px;line-height:1.3}
+aside b{font-size:13px;color:#06624e;letter-spacing:1.5px}aside small{color:#516c7c}article{margin:0 0 24px}
+.route{font-size:13px;color:#466479;overflow-wrap:anywhere;padding:0 0 8px}.route b{color:#142d40;margin-right:6px}
+.incoming{background:#dbefe8;border-radius:16px 16px 4px 16px;padding:16px 21px;margin-left:9%;overflow-wrap:anywhere}
+.bubble{overflow:hidden;border-radius:14px;background:white;border:1px solid #d8e1e5}
+.bubble table{max-width:none!important}.bubble>table>tbody>tr>td{padding:0!important}.bubble>div{max-width:none!important}
+@media(max-width:730px){#personal:checked~.personal,#guest:checked~.guest,#group:checked~.group{grid-template-columns:minmax(0,1fr);gap:18px}
+aside{position:static}header>div{display:block;padding:12px 0}label{font-size:13px;padding:10px 5px;text-align:center}
+label small{font-size:11px;margin-top:5px}.tabs{gap:5px}h1{font-size:25px}aside h2{font-size:22px;margin-bottom:8px}
+aside p{margin:3px 0}header p{font-size:12px}}
+@media(max-width:480px){.mp-panel{padding:15px!important}.mp-panel h1{font-size:21px!important}
+header>div,main{width:calc(100% - 20px)}label{min-width:0;overflow-wrap:anywhere}}
+</style></head><body><header><div><h1>Mail<span>Pilot</span></h1><p>虚构邮件示例 · 模拟附件与模型<br>Sample conversations · Illustrative files and model</p></div></header><main><input type="radio" name="scene" id="personal"><input type="radio" name="scene" id="guest" checked><input type="radio" name="scene" id="group"><nav class="tabs"><label for="personal">个人远程办公<small>Personal mailbox</small></label><label for="guest">朋友参与设计<small>Guest collaboration</small></label><label for="group">多人协作与交接<small>Group thread &amp; handoff</small></label></nav><section class="scene personal"><aside><b>MP-0104</b><h2>潮汐观测周报</h2><p>主人从手机补充要求，MailPilot 把结果发回同一邮件串。</p><small lang="en">An owner revises a report from a phone. The result stays in the same thread.</small></aside><div><article><div class="route"><b>09:12</b> mei@example.com → MailPilot</div><div class="incoming">把本周观测表整理成一页 PDF，保留原始数据，再给我一份英文摘要。</div></article><article><div class="route"><b>09:13</b> MailPilot → mei@example.com</div><div class="bubble" lang="zh">
+  <div style="max-width:590px;padding:16px;word-wrap:break-word;overflow-wrap:anywhere">
+    <div style="padding-left:14px;border-left:3px solid #139978">
+      <div style="font-size:13px;color:#116650;font-weight:600">潮汐观测周报 · MP-0104</div>
+      <div style="margin:6px 0;font-weight:700">已收到周报要求</div>
+      <div>我会保留原表，另存一页中文周报和英文摘要。</div>
+      
+      <div style="margin-top:10px;font-size:15px;color:#416273"></div>
+    </div>
+    <div style="margin:16px 0;color:#546b7a;font-size:13px">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></div>
+  </div>
+</div></article><article><div class="route"><b>09:22</b> MailPilot → mei@example.com</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">成果交付</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">潮汐观测周报 · MP-0104 · 版本 v1</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">周报和英文摘要已整理好</h1>
+        <div style="line-height:1.7;color:#314959">周报列出了 7 个观测点。周三缺失的两条记录已标为空缺，平均值按实际观测次数计算。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">随信附件</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">潮汐周报.pdf <span style="font-size:13px;color:#546b7a"> · 501.0 KB</span></div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">Tidal-summary.pdf <span style="font-size:13px;color:#546b7a"> · 297.8 KB</span></div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">回复 /files 可查看已发给你的文件版本。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high · 设备  书房电脑<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article></div></section><section class="scene guest"><aside><b>MP-0207</b><h2>栖桥读书亭</h2><p>受邀朋友先收到初版，再补充板厚要求。新版发出后，朋友仍可在原邮件串索取初版。</p><small lang="en">A collaborator revises the material thickness and asks for the original files again.</small></aside><div><article><div class="route"><b>13:00</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">协作邀请</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">栖桥读书亭</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">一起完成读书亭的拼装模型</h1>
+        <div style="line-height:1.7;color:#314959">林同学，请帮忙核对读书亭的拼装模型和切割图纸。今天 18:00（北京时间）前可以在这里提出修改。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">如何参与</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">你可以要求修改或导出约定的成果。</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">新增任务需要项目主人批准。</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">回复 /status 查看进度，或回复 /permissions 查看权限。</div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">请直接回复本邮件，把新内容写在引用上方。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>13:01</b> lin@example.org → MailPilot</div><div class="incoming">请先把现有的 1∶100 模型导出成 PDF。</div></article><article><div class="route"><b>13:03</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">成果交付</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">栖桥读书亭 · MP-0206 · 版本 v1</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">读书亭模型初版</h1>
+        <div style="line-height:1.7;color:#314959">附件是按 1 mm 板材绘制的拼装图，比例为 1∶100。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">随信附件</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">读书亭_拼装图_v1.pdf <span style="font-size:13px;color:#546b7a"> · 990.9 KB</span></div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">回复 /files 可查看已发给你的文件版本。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>13:04</b> lin@example.org → MailPilot</div><div class="incoming">麻烦把上次的 1∶100 模型改成可以激光切割的拼装版。</div></article><article><div class="route"><b>13:05</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">请确认</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">栖桥读书亭 · MP-0207</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">这次用多厚的木板？</h1>
+        <div style="line-height:1.7;color:#314959">板厚会影响插槽宽度和底座的连接方式。请按实际购买的规格选择。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">可选方案</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere"><b style="color:#116650">A.</b> 1 mm，沿用上版材料</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere"><b style="color:#116650">B.</b> 2 mm，重新计算全部插槽</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere"><b style="color:#116650">C.</b> 其他厚度，请注明尺寸</div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">直接回复选项或实测厚度即可。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>13:12</b> lin@example.org → MailPilot</div><div class="incoming">B，木板实测 2 mm。入口加一块可以拆下来的遮雨板。</div></article><article><div class="route"><b>13:13</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <div style="max-width:590px;padding:16px;word-wrap:break-word;overflow-wrap:anywhere">
+    <div style="padding-left:14px;border-left:3px solid #139978">
+      <div style="font-size:13px;color:#116650;font-weight:600">栖桥读书亭 · MP-0207</div>
+      <div style="margin:6px 0;font-weight:700">收到，改用 2 mm 板材</div>
+      <div>我会重算插槽，并把入口遮雨板做成可拆卸构件。</div>
+      
+      <div style="margin-top:10px;font-size:15px;color:#416273"></div>
+    </div>
+    <div style="margin:16px 0;color:#546b7a;font-size:13px">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></div>
+  </div>
+</div></article><article><div class="route"><b>13:28</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">进度更新</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">栖桥读书亭 · MP-0207</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">主体构件已完成排版</h1>
+        <div style="line-height:1.7;color:#314959">本轮已工作 15 分钟，入口遮雨板正在做干涉检查。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">已完成</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">24 块主体构件已编号</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">插槽按 2 mm 重新生成</div></div><div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">接下来</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">检查遮雨板的拆卸空间，导出裁切文件和拼装图。</div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">如果切割设备有指定切缝补偿值，请直接回复。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>13:37</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">成果交付</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">栖桥读书亭 · MP-0207 · 版本 v2</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">2 mm 拼装版已完成</h1>
+        <div style="line-height:1.7;color:#314959">新增的可拆遮雨板标为 C-25。先看拼装图，完整压缩包中有模型、裁切图和构件清单。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">制作前</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">图纸保留名义尺寸，请根据设备切缝试切一个插槽。</div></div><div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">随信附件</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">读书亭_拼装图_v2.pdf <span style="font-size:13px;color:#546b7a"> · 1.2 MB</span></div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">读书亭_2mm_v2.zip <span style="font-size:13px;color:#546b7a"> · 8.0 MB</span></div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">需要上次的 1 mm 版本时，回复“重发第一版”。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>13:42</b> lin@example.org → MailPilot</div><div class="incoming">请重发第一版拼装图，我想对比插槽位置。</div></article><article><div class="route"><b>13:43</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <div style="max-width:590px;padding:16px;word-wrap:break-word;overflow-wrap:anywhere">
+    <div style="padding-left:14px;border-left:3px solid #139978">
+      <div style="font-size:13px;color:#116650;font-weight:600">栖桥读书亭 · MP-0206 · 版本 v1</div>
+      <div style="margin:6px 0;font-weight:700">重发文件</div>
+      <div>附件是第一次发送的 1 mm 拼装图。需要切割 2 mm 板材时，请用第二版。</div>
+      <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">随信附件</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">读书亭_拼装图_v1.pdf <span style="font-size:13px;color:#546b7a"> · 990.9 KB</span></div></div>
+      <div style="margin-top:10px;font-size:15px;color:#416273">回复 /files 可查看已发给你的文件版本。</div>
+    </div>
+    <div style="margin:16px 0;color:#546b7a;font-size:13px">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></div>
+  </div>
+</div></article><article><div class="route"><b>17:45</b> MailPilot → lin@example.org</div><div class="bubble" lang="zh">
+  <div style="max-width:590px;padding:16px;word-wrap:break-word;overflow-wrap:anywhere">
+    <div style="padding-left:14px;border-left:3px solid #139978">
+      <div style="font-size:13px;color:#116650;font-weight:600">栖桥读书亭</div>
+      <div style="margin:6px 0;font-weight:700">协作授权即将到期</div>
+      <div>今天 18:00（北京时间）停止接收新请求。已接收的任务将继续处理。</div>
+      
+      <div style="margin-top:10px;font-size:15px;color:#416273"></div>
+    </div>
+    <div style="margin:16px 0;color:#546b7a;font-size:13px">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></div>
+  </div>
+</div></article></div></section><section class="scene group"><aside><b>MP-0309</b><h2>Harbour pop-up</h2><p>主人允许两位协作者共同查看展签。英文群组收取成果，中文总结单独发给主人。</p><small lang="en">Two invited collaborators share a group thread. The owner receives a separate handoff in Chinese.</small></aside><div><article><div class="route"><b>16:11</b> alex@example.org → MailPilot</div><div class="incoming">Could you replace the preview captions with the final copy and export a print sheet?</div></article><article><div class="route"><b>16:12</b> sam@example.org → MailPilot</div><div class="incoming">One correction before export. The third photograph is from 1974, not 1973.</div></article><article><div class="route"><b>16:13</b> MailPilot → alex@example.org, sam@example.org</div><div class="bubble" lang="en">
+  <div style="max-width:590px;padding:16px;word-wrap:break-word;overflow-wrap:anywhere">
+    <div style="padding-left:14px;border-left:3px solid #139978">
+      <div style="font-size:13px;color:#116650;font-weight:600">Harbour pop-up · MP-0309</div>
+      <div style="margin:6px 0;font-weight:700">I’ll include both edits</div>
+      <div>I’ll use the approved captions and change the third date to 1974 before export.</div>
+      
+      <div style="margin-top:10px;font-size:15px;color:#416273"></div>
+    </div>
+    <div style="margin:16px 0;color:#546b7a;font-size:13px">Model  Demo · Reasoning  high<div>MailPilot · Codex</div></div>
+  </div>
+</div></article><article><div class="route"><b>16:22</b> MailPilot → alex@example.org, sam@example.org</div><div class="bubble" lang="en">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">Delivery</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">Harbour pop-up · MP-0309 · Version v3</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">The six captions are ready for print</h1>
+        <div style="line-height:1.7;color:#314959">The third caption now reads 1974. The sheet fits A3 paper with crop marks around each card.</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">Attachments</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">Harbour-captions-v3.pdf <span style="font-size:13px;color:#546b7a"> · 2.0 MB</span></div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">Print at actual size. Reply here if any caption needs another edit.</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">Model  Demo · Reasoning  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article><article><div class="route"><b>17:00</b> MailPilot → mei@example.com</div><div class="bubble" lang="zh">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f7;table-layout:fixed"><tr><td class="mp-frame" align="center" style="padding:22px 10px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;table-layout:fixed;background:#fff;border:1px solid #dce4eb;border-radius:15px;overflow:hidden">
+      <tr><td class="mp-panel" style="padding:17px 24px;background:#112e3d;color:#fff">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere"><tr>
+          <td style="font-size:20px;font-weight:700;letter-spacing:-.6px;color:#fff">Mail<span style="color:#7be2c5">Pilot</span></td>
+          <td align="right" style="font-size:13px;font-weight:600;color:#c3d9e4">协作总结</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:25px 24px 20px;word-wrap:break-word;overflow-wrap:anywhere">
+        <div style="font-size:13px;font-weight:600;color:#116650">Harbour pop-up</div>
+        <h1 style="font-size:23px;line-height:1.35;margin:7px 0 16px;letter-spacing:-.4px">港口展的协作已结束</h1>
+        <div style="line-height:1.7;color:#314959">两位协作者已收到第三版展签。6 张展签已采用定稿，第三张照片的年份改为 1974。</div>
+        <div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">项目概况</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">收到邮件 &nbsp;<b>4</b></div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">完成任务 &nbsp;<b>3</b></div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">已发附件 &nbsp;<b>3</b></div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">等待审批 &nbsp;<b>0</b></div></div><div style="border-top:1px solid #dce4eb;margin-top:20px;padding-top:14px"><b style="color:#116650;font-size:15px">归档</b><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">已交付 Harbour-captions-v3.pdf</div><div style="margin:7px 0;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere">没有待确认事项</div></div>
+        <div style="margin-top:16px;font-size:15px;color:#416273">如需继续修改，可以重新开启本项目的协作。</div>
+      </td></tr>
+      <tr><td class="mp-panel" align="left" style="padding:15px 24px;color:#546b7a;font-size:13px;line-height:1.7;background:#f6f9fb;border-top:1px solid #dce4eb;word-wrap:break-word;overflow-wrap:anywhere">模型  Demo · 推理强度  high<div>MailPilot · Codex</div></td></tr>
+    </table>
+  </td></tr></table>
+</div></article></div></section></main></body></html>
