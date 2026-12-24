@@ -8,7 +8,7 @@
 
 ### 校验发布包
 
-已有源码的用户可以直接进入[本地脚本安装](#本地脚本安装)。使用 ZIP 的用户请从可信来源取得 `MailPilot-1.4.0.zip` 和 `MailPilot-1.4.0.zip.sha256`，放进同一空目录并在此打开终端。
+已有源码的用户可以直接进入[本地脚本安装](#本地脚本安装)。下载 [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) 和 [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256)，放进同一空目录并在此打开终端。
 
 ```sh
 python -B -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('MailPilot-1.4.0.zip').read_bytes()).hexdigest())"
@@ -76,12 +76,12 @@ python -B install.py doctor --dest "~/.agents/skills/mailpilot"
   npx skills add . --skill mailpilot -a codex -g --copy
   ```
 
-- **发布到 GitHub 后**，将下方 `OWNER/REPO` 替换为实际仓库名，再使用 [Codex 内置安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 或 Skills CLI。
+- **从 GitHub 安装**。可在 Codex 中使用[内置安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md)指定版本，也可以用下面的 Skills CLI 命令安装默认分支的版本。
 
-  > 请使用 $skill-installer 从 GitHub 仓库 OWNER/REPO 安装 skills/mailpilot 目录中的技能。
+  > 请使用 $skill-installer 从 https://github.com/CyrusAuyeung/MailPilot/tree/v1.4.0/skills/mailpilot 安装 MailPilot。
 
   ```bash
-  npx skills add OWNER/REPO --skill mailpilot -a codex -g --copy
+  npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy
   ```
 
 ## English
@@ -92,7 +92,7 @@ Installation and local diagnostics work offline with Python 3.10+. Check `python
 
 ### Verify the ZIP
 
-With a source checkout skip to [offline installation](#offline-installation). Otherwise obtain `MailPilot-1.4.0.zip` and `MailPilot-1.4.0.zip.sha256` from a trusted source. Place both in an empty directory and open a terminal there.
+With a source checkout skip to [offline installation](#offline-installation). Otherwise download [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) and [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256). Place both in an empty directory and open a terminal there.
 
 ```sh
 python -B -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('MailPilot-1.4.0.zip').read_bytes()).hexdigest())"
@@ -155,6 +155,6 @@ Choose one method and use the same tool for removal and updates. External instal
 
 - For **manual installation**, copy the complete `skills/mailpilot/` folder into your skill directory so that the entry point is `mailpilot/SKILL.md`. Include scripts, templates, references and the license.
 - To use the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) with Node.js, run `npx skills add . --skill mailpilot -a codex -g --copy` from this checkout. The initial npx download may require internet access.
-- **After GitHub publication**, replace `OWNER/REPO` with the published repository. Run `npx skills add OWNER/REPO --skill mailpilot -a codex -g --copy` or ask the [Codex installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) in chat.
+- **Install from GitHub**. Use `npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy` for the default branch. To select the tagged release, ask the [Codex installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) in chat.
 
-  > Use $skill-installer to install skills/mailpilot from the GitHub repository OWNER/REPO.
+  > Use $skill-installer to install MailPilot from https://github.com/CyrusAuyeung/MailPilot/tree/v1.4.0/skills/mailpilot

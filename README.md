@@ -10,7 +10,9 @@ Suppose a collaborator replies “Use 2 mm plywood” just before you send a cut
 
 Use **Python 3.10+**. For live monitoring you also need the Codex desktop app, a connected Gmail account and scheduling in the project conversation. Keep the computer awake, online and running Codex.
 
-[Verify and extract](docs/installation.md#english) `MailPilot-1.4.0.zip`. Open a terminal in `MailPilot-1.4.0/` or the source checkout, alongside `install.py`.
+**[Download MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip)** · [SHA-256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256) · [Release notes](https://github.com/CyrusAuyeung/MailPilot/releases/tag/v1.4.0)
+
+[Verify and extract the ZIP](docs/installation.md#verify-the-zip). Open a terminal in `MailPilot-1.4.0/` or the source checkout, alongside `install.py`.
 
 ```sh
 python -B install.py install
@@ -50,7 +52,7 @@ Codex interprets requests, schedules checks and calls Gmail. Python standard-lib
 
 The local database stores contacts, messages and task records in plaintext under `$CODEX_HOME/mailpilot/` or `~/.codex/mailpilot/`. Keep that directory and each project's `.codex-mail/` attachment caches and delivery snapshots out of version control and public sharing. Review the [security guide](SECURITY.md#security-guidance) before inviting collaborators.
 
-To share this release, send only `dist/MailPilot-1.4.0.zip` and `dist/MailPilot-1.4.0.zip.sha256`. The release package excludes private state and live test data.
+Share the [public release page](https://github.com/CyrusAuyeung/MailPilot/releases/latest). The ZIP excludes private state and live test data.
 
 ## Explore
 

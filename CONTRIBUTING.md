@@ -37,7 +37,7 @@ Contribute only code, documentation and examples you may provide under the proje
 
 ## 本机构建与复核 · Release checks
 
-在干净的源码目录运行第一条命令生成发布包。第二条命令从源码重建预期字节，复核已有的 ZIP 和校验文件，重跑解压后的测试和安装检查。
+在干净的源码目录运行第一条命令生成发布包。第二条命令从源码重建预期字节，复核已有的 ZIP 和校验文件，重跑解压后的测试和安装检查。复核[已发布的 v1.4.0](https://github.com/CyrusAuyeung/MailPilot/releases/tag/v1.4.0) 时，请在独立目录检出 `v1.4.0` 标签，把下载的两个文件放入 `dist/`，直接运行第二条命令。文档和工作流也参与摘要计算。
 
 ```sh
 python -B tools/package.py
@@ -48,7 +48,7 @@ python -B tools/package.py --verify
 2. 检查 `install.SKILL_FILES` 和 `tools/package.py` 中的 `PUBLIC_FILES`。新增源码、测试或文档时逐个审阅并更新相应清单。清单外文件不会进入 ZIP。发布仓库前另行核对 Git 将提交的文件和历史记录。
 3. 构建会筛查邮箱、标识符、个人路径与常见凭据特征。人工复核示例、截图、补丁和其他可识别内容。只发布同一次构建的 `dist/MailPilot-1.4.0.zip` 与 `dist/MailPilot-1.4.0.zip.sha256`。在可信渠道提供校验值。
 
-Run the first command above from a clean checkout to build. The second compares both existing artifacts against the checkout, then repeats the extracted tests and installation checks.
+Run the first command above from a clean checkout to build. The second compares both existing artifacts against the checkout, then repeats the extracted tests and installation checks. To verify the [published v1.4.0 assets](https://github.com/CyrusAuyeung/MailPilot/releases/tag/v1.4.0), check out tag `v1.4.0` in a separate directory, place both downloads in `dist/` and run only the second command. Documentation and workflow changes also affect the digest.
 
 1. Align the installer and CLI versions, changelog, licenses and bilingual release notes. Regenerate the example gallery with `python -B examples/build_previews.py` after template or example changes.
 2. Review each new file before including it in `install.SKILL_FILES` or `tools/package.py`'s `PUBLIC_FILES`. Review the Git file list and history separately before publishing a repository.

@@ -10,7 +10,9 @@
 
 准备 **Python 3.10 或更高版本**。开启值守还需要 Codex 桌面端、已连接的 Gmail 和当前对话中的定时任务功能。值守期间请保持电脑唤醒、联网并运行 Codex。
 
-[校验并解压](docs/installation.md) `MailPilot-1.4.0.zip`。在解压出的 `MailPilot-1.4.0/` 目录或源码根目录中找到 `install.py`，在这里打开终端。
+**[下载 MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip)** · [SHA-256 校验文件](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256) · [发布页](https://github.com/CyrusAuyeung/MailPilot/releases/tag/v1.4.0)
+
+[校验并解压](docs/installation.md#校验发布包)后，在解压出的 `MailPilot-1.4.0/` 目录或源码根目录中找到 `install.py`，在这里打开终端。
 
 ```sh
 python -B install.py install
@@ -49,7 +51,7 @@ python -B install.py doctor
 - Codex 负责理解邮件、安排定时检查和调用 Gmail。Python 标准库脚本在本机校验权限、保存附件副本、记录版本与发件回执。收信速度取决于检查间隔和当前工作能否中断。Google Drive 仅用于主人明确授权的大文件交付。
 - 模型及推理强度只按明确要求更改。可用选项随宿主变化，回读确认后再报告。账户剩余额度由所有项目共享。
 - 联系人、邮件和任务记录以明文保存在 `$CODEX_HOME/mailpilot/` 或 `~/.codex/mailpilot/`。每个项目的 `.codex-mail/` 保存附件缓存与交付快照。将这些目录排除在版本控制和对外分享之外。邀请可信协作者前，请先阅读[安全说明](SECURITY.md)。
-- 分享本版时，只发送 `dist/MailPilot-1.4.0.zip` 和 `dist/MailPilot-1.4.0.zip.sha256`。发布包已排除私人配置、邮件记录和实测数据。
+- 分享时可直接转发[公开发布页](https://github.com/CyrusAuyeung/MailPilot/releases/latest)。安装包已排除私人配置、邮件记录和实测数据。
 
 ## 了解更多
 
