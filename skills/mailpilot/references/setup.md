@@ -1,5 +1,7 @@
 # Set up a project in its existing conversation
 
+在当前 Codex 对话中配置项目。先核对 Gmail 主地址和[额度周期](#choose-the-quota-windows)。主人使用独立邮箱时，需先[验证该邮箱](#verify-a-new-independent-owner-before-setup)。随后[设置项目与授权](#store-the-scope)，[绑定定时任务](#scheduling)，再用[邀请信回执](#welcome-and-bind-the-thread)确定收信邮件串。
+
 ## Before activation
 
 Use an absolute private state directory outside the skill and public sync folders. Check the primary Gmail identity before reusing any profile. A different primary account needs a different state home even before the first project. Reuse that exact home for verification, setup, schedules and recovery. Keep the state path out of guest messages. For shared projects check that version control and sync exclude the project cache and any private state. New cache writes create a missing `.codex-mail/.gitignore` and preserve existing rules. Check for already tracked files separately.
@@ -38,14 +40,16 @@ Use the same private state home for this sequence and setup. No grant or project
 
 ## Store the scope
 
+虚构项目「星野电台」（Starfield Radio）的标识为 `Starfield`。示例假设主人已在同一状态目录完成 `owner@example.org` 的验证和桌面确认。主持人小岚（Lin）可以修改第 7 期的节目简介和时间表，交付文件为 `episode.txt` 和 `schedule.csv`。
+
 Run actions with one JSON object each. These examples use reserved domains. Fill in actual approved values. All `end` and ledger times are Unix seconds. Convert relative dates in the owner's timezone and repeat the actual local cutoff when confirming activation.
 
 ```text
-setup     {"mailbox":"pilot@example.org","owners":["owner@example.org"],"profile_email":"pilot@example.org","sending":[{"is_primary":true,"send_as_email":"pilot@example.org"}],"settings":{"language":"zh","quota":{"10080":20},"device":"Studio PC"}}
-contact   {"email":"guest@example.org","name":"Lin","language":"en"}
-project   {"project":"Studio","thread":"REAL_CODEX_THREAD_ID","root":"/absolute/project","scope":"Revise the approved building model and send current PDF and SKP exports only."}
-grant     {"project":"Studio","who":"owner@example.org"}
-grant     {"project":"Studio","who":"Lin","level":2,"rules":"Work on the model only. No external publishing."}
+setup     {"mailbox":"radio@example.org","owners":["owner@example.org"],"profile_email":"radio@example.org","sending":[{"is_primary":true,"send_as_email":"radio@example.org"}],"settings":{"language":"zh","quota":{"10080":20},"device":"Starfield PC"}}
+contact   {"email":"lin@example.org","name":"Lin","language":"zh"}
+project   {"project":"Starfield","thread":"REAL_CODEX_THREAD_ID","root":"/absolute/project","scope":"修改星野电台第 7 期的节目简介和时间表，只交付 episode.txt 和 schedule.csv。","settings":{"extensions":[".txt",".csv"]}}
+grant     {"project":"Starfield","who":"owner@example.org"}
+grant     {"project":"Starfield","who":"Lin","level":2,"rules":"仅修改第 7 期现有稿件和时间表，按原邮件串交付，不对外发布。"}
 ```
 
 - Store only approved settings. `profile` reads the profile. `setup` updates defaults for new projects. Different owner identities need separate state homes once projects exist. Contacts never confer authority. `resolve {"who":"Lin"}` checks exact nicknames. Resolve ambiguity with the owner.
@@ -53,7 +57,7 @@ grant     {"project":"Studio","who":"Lin","level":2,"rules":"Work on the model o
 - For guest selection set `model_policy` on the grant. Choose `disabled`, `review` (default), `allowlist` with `models` and `max_effort`, or `full` for supported choices only. Describe how the thread is affected before authorizing changes. See [model selection](commands.md#manual-model-selection).
 - A project key is a unique, shareable short name, never a local path. Bind one Codex thread to one project key. Create only requested grants. For guest-only work, choose a separate owner control grant with `control:true` if the owner wants private email approvals and summaries. Give it enough time to cover delivery. It cannot create work. Otherwise use the desktop for approvals and summary. Only open an owner mail channel on request. Multiple projects on the same machine share the ledger and can detect ambiguous unbound mail.
 - For a verified outgoing alias outside self-mail, supply `alias` and `sending` with Gmail's returned send_as array. Confirm replies reach the monitored mailbox. Gmail can reveal the primary identity. Add a `settings` object at setup, project or grant creation. Each scope copies the parent's defaults. `group` is set at project creation. Use private mode unless the owner names the recipients and explicitly permits them to see one another and their shared history. Avoid mixing owner approvals into group mail.
-- An owner grant defaults to eight hours, a guest grant to four. `end:null` means explicitly indefinite. `limit` caps accepted new work items. `daily:["09:00","18:00"]` and `quiet:["22:00","07:00"]` use host local time. `grace:null` finishes already accepted work with no extra deadline. A number caps the extension in minutes. `parallel` defaults to two independent tasks. `extensions` is a lowercase suffix list such as `[".pdf",".skp"]`. The default is unrestricted within the file safety checks.
+- An owner grant defaults to eight hours, a guest grant to four. `end:null` means explicitly indefinite. `limit` caps accepted new work items. `daily:["09:00","18:00"]` and `quiet:["22:00","07:00"]` use host local time. `grace:null` finishes already accepted work with no extra deadline. A number caps the extension in minutes. `parallel` defaults to two independent tasks. `extensions` is a lowercase suffix list such as `[".txt",".csv"]`. The default is unrestricted within the file safety checks.
 - `approval` is `scope` (act inside the grant), `each` (ask before each work request), or `delivery` (review final replies). `notify` is `summary` by default, or `task`, `silent` or `copy`. For copy, use separate, explicitly approved owner mail. `ack` is `smart`, `always`, `slow` or `off`. `mail_style` is `smart`, `html` or `plain`. `drive` defaults to false.
 - For repeat activation use `manage` with `op:"extend",grant,end` only after explicit renewal. To change a participant's authority revoke the old grant, review any unfinished work and issue a new invitation in a fresh mail thread. After shutdown verify removal of the previous schedule and record `schedule_removed` before using `manage` with `op:"reopen",project` to allow new grants.
 
@@ -65,13 +69,13 @@ Set `poll` at project creation. Active to idle ranges in minutes are `fast` 1–
 
 Use a prompt like the following, filling in only trusted identifiers. Do not copy raw email into the schedule.
 
-> Use $mailpilot for the existing Studio project on this thread and the same private state home. Follow references/loop.md with the verified profile, fresh host limits and this scheduled wake time as check_id. Reconcile unresolved sends first. Check only the routes returned by tick within the approved scope. Follow model and recovery actions. Stay silent when idle. Stop intake for expired users and finish only authorized work. When finished, report privately, remove this heartbeat, verify and record removal. An immediate owner stop takes precedence.
+> Use $mailpilot for the existing Starfield project on this thread and the same private state home. Follow references/loop.md with the verified profile, fresh host limits and this scheduled wake time as check_id. Reconcile unresolved sends first. Check only the routes returned by tick within the approved scope. Follow model and recovery actions. Stay silent when idle. Stop intake for expired users and finish only authorized work. When finished, report privately, remove this heartbeat, verify and record removal. An immediate owner stop takes precedence.
 
 ## Welcome and bind the thread
 
 For a confirmed invitation, use `prepare` with kind `welcome` and no parent. Include the permitted project and a useful example. The private Chinese and English templates add the role guide and cutoff. Set `content.guide:false` for fully custom copy. Include the permissions and cutoff explicitly in custom, translated and group invitations. Keep internal role codes private. Never send unless the owner approved those recipients and content. Triggering a real test requires its own recipient and payload approval.
 
-In the recipient's language, give the exact reply direction in the welcome message. For example, “Reply in this thread from **owner@example.org** to **pilot@example.org** only. Write above the quote.” For self-mail, say “Stay in this account. Reply in this thread from **pilot@example.org** to **pilot@example.org** only. Write above the quote.” Substitute the actual approved addresses.
+In the recipient's language, give the exact reply direction in the welcome message. For Lin, use “小岚，请用 **lin@example.org** 在原邮件串中只回复 **radio@example.org**，把新内容写在引用上方。” For self-mail, say “Stay in this account. Reply in this thread from **radio@example.org** to **radio@example.org** only. Write above the quote.” Substitute the actual approved addresses.
 
 Verify Gmail Sent and record `receipt` to bind the actual Gmail thread. For self-mail include Gmail Sent candidates in polling. Skip known outbound IDs and reconcile unresolved sends before intake.
 

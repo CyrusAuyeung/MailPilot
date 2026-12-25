@@ -1,20 +1,27 @@
-# 安装 MailPilot · Install MailPilot
+# 安装与升级 MailPilot
 
-[English](#english) · [首次试用](usage.md#首次试用) · [v1.4.0 发布说明](release-1.4.0.md)
+[English](#english) · [更新、回滚与卸载](#更新回滚与卸载) · [首次试用](usage.md#首次试用) · [v1.4.0 发布说明](release-1.4.0.md)
 
 ## 中文
 
-安装和本机诊断只需 Python 3.10 或以上版本，均可离线完成。运行 `python --version` 检查版本。若终端找不到 `python`，在 Windows 上试用 `py -3`，在 macOS 或 Linux 上试用 `python3`，后续命令沿用同一解释器。
+安装脚本和本机诊断需要 **Python 3.10 或更高版本**。拿到发布包或源码后，两项操作都可以离线完成。用 `python --version` 检查版本。若系统找不到 `python`，Windows 可用 `py -3`，macOS 和 Linux 可用 `python3`。后续命令沿用同一解释器。
+
+| 当前情况 | 从哪里开始 |
+| --- | --- |
+| 首次安装，准备下载 v1.4.0 | [校验发布包](#校验发布包) |
+| 首次安装，已有源码 | [本地脚本安装](#本地脚本安装) |
+| 之前通过 `install.py` 安装 | [更新、回滚与卸载](#更新回滚与卸载) |
+| 通过复制、Skills CLI 或 Codex 内置安装器安装 | [其他安装方式](#其他安装方式) |
 
 ### 校验发布包
 
-已有源码的用户可以直接进入[本地脚本安装](#本地脚本安装)。下载 [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) 和 [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256)，放进同一空目录并在此打开终端。
+将 [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) 和 [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256) 下载到同一空目录，在该目录打开终端，运行校验命令。
 
 ```sh
-python -B -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('MailPilot-1.4.0.zip').read_bytes()).hexdigest())"
+python -B -c "import hashlib, pathlib; p=pathlib.Path('MailPilot-1.4.0.zip'); print('OK' if hashlib.sha256(p.read_bytes()).hexdigest() == p.with_suffix('.zip.sha256').read_text().split()[0] else 'MISMATCH')"
 ```
 
-将输出与校验文件开头的 64 个十六进制字符逐字比较。若不同，停止安装并重新获取文件。校验通过后解压，进入包含 `install.py` 的目录。
+看到 `MISMATCH` 时，重新下载两个文件并校验。看到 `OK` 后再解压，进入包含 `install.py` 的目录。
 
 ```sh
 python -B -m zipfile -e MailPilot-1.4.0.zip .
@@ -23,82 +30,104 @@ cd MailPilot-1.4.0
 
 ### 本地脚本安装
 
-首次安装请执行下列两条命令。已有脚本管理的安装请转到[更新、回滚与卸载](#更新回滚与卸载)。
+在源码或解压目录中，首次安装使用以下命令。
 
-```bash
+```sh
 python -B install.py install
 python -B install.py doctor
 ```
 
-本安装器默认写入 `$CODEX_HOME/skills/mailpilot`。未设置 `CODEX_HOME` 时使用 `~/.codex/skills/mailpilot`。若要使用 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)列出的用户目录 `~/.agents/skills/`，请改用下方命令。选择一个位置即可，后续管理命令请沿用同一个 `--dest`。目标目录名必须为 `mailpilot`，并与源码、私人状态目录和项目缓存分开。
+检查诊断输出中的 `MailPilot 1.4.0 verified at` 和安装路径。`doctor` 会校验安装清单、技能入口和 Python 源码，在临时目录中运行 `schema` 并用空数据库测试 `dashboard`。诊断不读取私人记录，也不连接 Gmail。
 
-```bash
+默认安装到 `$CODEX_HOME/skills/mailpilot/`。如果需要使用 [Codex 技能指南](https://learn.chatgpt.com/docs/build-skills)中的 `~/.agents/skills/`，首次安装时改用下面两条命令。**选择一个位置，之后每次管理该副本都沿用相同的 `--dest`。**
+
+```sh
 python -B install.py install --dest "~/.agents/skills/mailpilot"
 python -B install.py doctor --dest "~/.agents/skills/mailpilot"
 ```
 
-`doctor` 校验安装清单、技能入口和 Python 源码，再用独立的临时目录运行已安装的 `schema` 和空状态库 `dashboard`。确认版本为 `1.4.0`，路径为所选位置。诊断不会读取你的邮件记录、连接邮箱或启动值守。
+目标目录必须名为 `mailpilot`，并与源码、私人状态和项目缓存分开。诊断通过后，[在 Codex 中确认](#在-codex-中确认)。
 
 ### 安装位置与私人状态
 
-- `--dest` 只指定技能安装位置。设置 `CODEX_HOME` 时使用绝对路径，默认安装目录和私人状态目录分别为其下的 `skills/mailpilot/` 和 `mailpilot/`。
-- 运行技能时，可为另一个身份指定独立的私人状态目录。将其绝对路径作为 `mailpilot.py` 的 `--home` 参数放在操作名前，每次沿用相同路径。请勿将状态保存在技能目录中。
-- 更换 Gmail 主账号时，即使还没有项目，也要使用新的状态目录。同一 Gmail 尚未建立项目时，可以核验并绑定新的个人邮箱。已有项目要更换主人时，需使用独立状态目录。
+`--dest` 只决定技能装在哪里。`CODEX_HOME` 默认是 `~/.codex`，自定义时请使用绝对路径。
+
+| 内容 | 默认位置 |
+| --- | --- |
+| 技能和版本快照 | `$CODEX_HOME/skills/mailpilot/` |
+| 联系人、偏好、邮件和任务记录 | `$CODEX_HOME/mailpilot/` |
+| 附件缓存和交付快照 | 项目根目录下的 `.codex-mail/` |
+
+**升级时保持原有路径。** 若旧配置使用相对路径，请改成指向同一目录的绝对路径。有自定义私人状态目录时，每次调用 `mailpilot.py` 都在操作名前传入 `--home` 和该目录的绝对路径。
+
+**更换账号时分开保存记录。** 更换 Gmail 主账号后，无论是否已有项目，都要使用新的私人状态目录。沿用同一 Gmail 且还未创建项目时，可以重新验证并绑定个人邮箱。已有项目要更换主人，请为新主人使用独立的状态目录。
 
 ### 在 Codex 中确认
 
-1. 在目标项目的已有 Codex 桌面对话中输入 `$mailpilot`，选择快速或完整配置。按[使用指南](usage.md)核实 Gmail 主地址、读写权限和当前对话的定时任务权限。仅在需要且获准通过云盘交付时连接 Google Drive。
-2. 若找不到技能，重启 Codex 并核对 `doctor` 显示的路径。若已安装 Codex CLI，可从解压目录运行 `python -B skills/mailpilot/scripts/catalog.py discovery` 查看 CLI 发现的路径与启用状态。将 `discovery` 换成 `models` 可查看 CLI 的模型和推理强度。桌面端以实际会话为准。
-3. 需要验证真实收发时，按[首次试用](usage.md#首次试用)明确授权收件人和测试内容。保持电脑唤醒、联网并运行 Codex。
+1. 在目标项目的已有 Codex 桌面对话中输入 `$mailpilot`，选择快速或完整配置。按[使用指南](usage.md)核实 Gmail 主地址、收发权限和当前对话的定时任务权限。需要通过 Google Drive 交付时，再单独授权。
+2. 如果找不到技能，重启 Codex 并检查 `doctor` 显示的路径。已安装 Codex CLI 的用户可在源码根目录执行 `python -B skills/mailpilot/scripts/catalog.py discovery`，查看 CLI 找到的路径和启用状态。将 `discovery` 换为 `models` 可查看 CLI 的模型和推理强度，桌面端选项以当前对话为准。
+3. 要验证收发邮件，可按[首次试用](usage.md#首次试用)授权收件人、交付内容和截止时间。值守期间保持电脑唤醒、联网和 Codex 运行。
 
 ### 更新、回滚与卸载
 
-先完成或取消在途工作，停止值守，核对发件记录，确认临时模型已恢复、定时任务已移除。备份重要状态和项目文件。更新请在新版本根目录执行 `update`，然后运行 `python -B install.py doctor` 并重启 Codex。以下操作按需选择。
+三项操作均保留偏好、任务记录和项目文件。先完成或取消在途任务，停止值守，核对尚未确认的发件记录，确认临时模型设置已恢复、定时任务已移除。备份重要的私人状态和项目文件。
 
-**回滚至 1.1 前请撤销新版授权。** 在桌面要求 MailPilot 立即停止相关项目，确认授权已撤销、模型已恢复、定时任务已移除。旧版只按发件人筛选，无法执行新版的邀请串限制。回滚后请按旧版能力重新授权。
+**升级到 v1.4.0** 时，先[校验并解压发布包](#校验发布包)，或打开新版本的源码目录。在包含新版 `install.py` 的目录中执行以下命令。若原来使用了 `--dest`，两条命令都要加上原参数。
 
-| 命令 | 行为 |
-| --- | --- |
-| `python -B install.py update` | 校验新文件后替换已安装版本，保留上一个版本的快照 |
-| `python -B install.py rollback` | 有快照时恢复上一版程序文件。用 `doctor` 核对恢复后的版本 |
-| `python -B install.py uninstall` | 卸载脚本管理的技能及版本快照 |
+```sh
+python -B install.py update
+python -B install.py doctor
+```
 
-这三项操作均保留用户偏好、任务记录和项目文件。回滚仅恢复技能文件。若安装脚本报告本地改动，请先另存改动并恢复原文件。若报告来源不明的同名目录、符号链接或 Windows 联接点，请检查安装位置和原安装方式。若提示源文件缺失或多余，请重新解压已校验的发行包。勿将个人文件加入 `skills/mailpilot/`。
+安装器校验文件后替换技能，保留上一个版本的快照。核对版本和安装路径，重启 Codex，在原项目对话中输入 `$mailpilot /dashboard` 查看记录。
+
+**回滚前**先检查目标版本的授权规则。若要回到 1.1，先在桌面要求 MailPilot 立即停止相关项目，核实新版授权已撤销。1.1 仅按发件人识别来信，无法限制为只接收邀请串内的回复。回滚后请按旧版规则重新授权。
+
+| 操作 | 命令 | 结果 |
+| --- | --- | --- |
+| 回滚 | `python -B install.py rollback` | 从上一个版本的快照恢复程序文件。用 `python -B install.py doctor` 核对版本，然后重启 Codex。 |
+| 卸载 | `python -B install.py uninstall` | 删除脚本管理的技能及其回滚快照。 |
+
+若安装器报告本地改动，请另存改动并恢复原文件。遇到未受脚本管理的目录、符号链接或 Windows 联接点，请检查目标路径和原安装方式。若源码文件缺失或多出文件，请将已校验的发布包重新解压到空目录。
 
 ### 其他安装方式
 
-任选一种方式，使用对应工具管理后续更新和卸载。手动或第三方安装的副本没有本地脚本的校验清单。
+手动复制和第三方安装的副本没有 `install.py` 的校验清单。更新和卸载请沿用原安装方式。
 
-- **手动安装时**，复制整个 `skills/mailpilot/` 到所选技能目录，确保最终结构为 `mailpilot/SKILL.md`，保留脚本、模板、参考文档与许可证。
-- 已安装 Node.js 时，可参考 [Skills CLI 文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)从当前源码目录安装。首次使用 npx 时可能需要联网。
-
-  ```bash
-  npx skills add . --skill mailpilot -a codex -g --copy
-  ```
-
-- **从 GitHub 安装**。可在 Codex 中使用[内置安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md)指定版本，也可以用下面的 Skills CLI 命令安装默认分支的版本。
+- **手动安装**时，复制完整的 `skills/mailpilot/` 到所选技能目录，确认入口为 `mailpilot/SKILL.md`，保留脚本、模板、参考文档和许可证。
+- **用 Codex 安装指定版本**时，在对话中请[内置安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md)从标签地址安装。
 
   > 请使用 $skill-installer 从 https://github.com/CyrusAuyeung/MailPilot/tree/v1.4.0/skills/mailpilot 安装 MailPilot。
 
-  ```bash
-  npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy
-  ```
+- **用 [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) 安装**需要 Node.js。首次运行 `npx` 可能需要联网。根据来源任选一条命令。
+
+  | 来源 | 命令 |
+  | --- | --- |
+  | 当前源码根目录 | `npx skills add . --skill mailpilot -a codex -g --copy` |
+  | GitHub 默认分支 | `npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy` |
 
 ## English
 
-[中文](#中文) · [First session](usage.md#first-session) · [v1.4.0 release notes](release-1.4.0.md)
+[中文](#中文) · [Maintenance](#maintenance) · [First session](usage.md#first-session) · [v1.4.0 release notes](release-1.4.0.md)
 
-Installation and local diagnostics work offline with Python 3.10+. Check `python --version`. Substitute `python3` on macOS or Linux, or `py -3` on Windows, as needed. Use the same interpreter throughout.
+Installation and local diagnostics work offline with **Python 3.10 or later**. Check `python --version`. If needed, replace `python` with `py -3` on Windows or `python3` on macOS and Linux. Use the same interpreter throughout.
+
+| Starting point | Next step |
+| --- | --- |
+| First installation from a release | [Verify the ZIP](#verify-the-zip) |
+| First installation from source | [Offline installation](#offline-installation) |
+| Existing copy installed with `install.py` | [Maintenance](#maintenance) |
+| Manual copy, Skills CLI or Codex installer | [Alternative methods](#alternative-methods) |
 
 ### Verify the ZIP
 
-With a source checkout skip to [offline installation](#offline-installation). Otherwise download [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) and [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256). Place both in an empty directory and open a terminal there.
+Download [MailPilot-1.4.0.zip](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip) and [MailPilot-1.4.0.zip.sha256](https://github.com/CyrusAuyeung/MailPilot/releases/download/v1.4.0/MailPilot-1.4.0.zip.sha256) into an empty directory. Open a terminal there and verify the archive.
 
 ```sh
-python -B -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('MailPilot-1.4.0.zip').read_bytes()).hexdigest())"
+python -B -c "import hashlib, pathlib; p=pathlib.Path('MailPilot-1.4.0.zip'); print('OK' if hashlib.sha256(p.read_bytes()).hexdigest() == p.with_suffix('.zip.sha256').read_text().split()[0] else 'MISMATCH')"
 ```
 
-Compare the output with the first 64 characters of the checksum file. If they differ, stop and obtain fresh copies. Once they match, extract the archive and enter the directory containing `install.py`.
+If you see `MISMATCH`, download both files again and retry. Once you see `OK`, extract the archive and enter the directory containing `install.py`.
 
 ```sh
 python -B -m zipfile -e MailPilot-1.4.0.zip .
@@ -107,54 +136,78 @@ cd MailPilot-1.4.0
 
 ### Offline installation
 
-For a first installation, run the following commands. For an existing managed copy, see [maintenance](#maintenance).
+For a first install, run these commands in the source checkout or the extracted directory.
 
 ```sh
 python -B install.py install
 python -B install.py doctor
 ```
 
-The installer targets `$CODEX_HOME/skills/mailpilot`, falling back to `~/.codex/skills/mailpilot`. To use the user directory `~/.agents/skills/` listed in the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills), use the commands below. Choose one location and keep the same `--dest` for every command. It must be named `mailpilot` and separate from the source package, private state and project caches.
+Look for `MailPilot 1.4.0 verified at` and the expected path. The `doctor` command checks the installation receipt, skill entry point and Python source. It runs `schema` and tests `dashboard` against an empty temporary database without reading private records or connecting to Gmail.
+
+The default target is `$CODEX_HOME/skills/mailpilot/`. To use `~/.agents/skills/` from the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills), use the following commands instead. **Choose one location and keep the same `--dest` for all management commands.**
 
 ```sh
 python -B install.py install --dest "~/.agents/skills/mailpilot"
 python -B install.py doctor --dest "~/.agents/skills/mailpilot"
 ```
 
-`doctor` checks the installation receipt, skill entry point and Python source, then exercises the installed `schema` and `dashboard` in a temporary directory with an empty database. Check that it reports version `1.4.0` and the intended location. It leaves your mail history, Gmail and schedules untouched.
+The target directory must be named `mailpilot` and kept separate from the source, private state and project caches. Once diagnostics pass, [confirm in Codex](#confirm-in-codex).
 
 ### Installation and private state
 
-- `--dest` selects only the skill location. If set, `CODEX_HOME` must be an absolute path. The default installation and private state locations under it are `skills/mailpilot/` and `mailpilot/`, respectively.
-- For another identity, choose a separate private state directory. Supply its absolute path with `--home` before the action in each `mailpilot.py` call. Store state outside the skill.
-- A different primary Gmail account needs a new state directory even before any projects exist. With the same Gmail account, you can verify and enroll a new personal address before creating projects. Once projects exist, changing owners requires a separate state directory.
+`--dest` selects the skill directory. `CODEX_HOME` defaults to `~/.codex`. Supply an absolute path if you set it yourself.
+
+| Contents | Default location |
+| --- | --- |
+| Skill and rollback snapshot | `$CODEX_HOME/skills/mailpilot/` |
+| Contacts, preferences, mail and task records | `$CODEX_HOME/mailpilot/` |
+| Attachment caches and delivery snapshots | `.codex-mail/` under each project root |
+
+**Keep your paths when upgrading.** Replace any relative state path with an absolute path to the same directory. For a custom state directory, pass `--home` and its absolute path before the action in every `mailpilot.py` call.
+
+**Changing your primary Gmail account** requires a new state directory even before creating projects. With the same Gmail account, you can verify a new personal address before creating projects. Once projects exist, use a separate state directory for a new owner.
 
 ### Confirm in Codex
 
-1. In the existing project conversation on Codex desktop, invoke `$mailpilot`. Choose quick or full setup. Follow the [user guide](usage.md#english) to verify the primary Gmail identity, read and send access, and scheduling in this conversation. Google Drive is optional for approved link delivery.
-2. If the skill is missing, restart Codex and check the installation path printed by `doctor`. With Codex CLI installed, optionally run `python -B skills/mailpilot/scripts/catalog.py discovery` from the extracted directory to see the CLI's discovered path and enabled state. Replace `discovery` with `models` for the CLI model catalog. Desktop options can differ.
-3. To test live email, authorize the specific recipient and content in a [first session](usage.md#first-session). Keep the computer awake, online and running Codex.
+1. Enter `$mailpilot` in the existing project conversation on Codex desktop. Choose quick or full setup. Follow the [user guide](usage.md#english) to check the Gmail primary address, read and send access, and scheduling in this conversation. Authorize Google Drive separately if you need link delivery.
+2. If the skill is missing, restart Codex and check the path reported by `doctor`. With Codex CLI installed, run `python -B skills/mailpilot/scripts/catalog.py discovery` from the source directory to see the path and enabled state in the CLI. Replace `discovery` with `models` to list CLI models and reasoning levels. Desktop choices can differ.
+3. To test live mail, authorize the recipient, deliverables and cutoff in a [first session](usage.md#first-session). Keep Codex running and the computer awake and online.
 
 ### Maintenance
 
-Finish or cancel active work, stop monitoring, reconcile uncertain sends and confirm that temporary model changes were restored and schedules removed. Back up important state and project files. For an upgrade run `update` from the new package, then `python -B install.py doctor` and restart Codex. Choose each command as needed.
+Updates, rollback and removal preserve preferences, task records and project files. Finish or cancel active work, stop monitoring and check any uncertain sends. Confirm model restoration and schedule removal. Back up important state and project files.
 
-**Before returning to 1.1, revoke newer grants.** Stop each affected project on the desktop. Verify revocation, model restoration and schedule removal. Version 1.1 uses sender-based routing and cannot enforce invitation-only access. Reauthorize participants under the older rules after rollback.
+**Upgrade to v1.4.0** from the [verified, extracted release](#verify-the-zip) or the new source directory. Run both commands alongside the new `install.py`. If you used `--dest`, append the original option to both commands.
 
-| Command | Effect |
-| --- | --- |
-| `python -B install.py update` | Verify the replacement and retain one snapshot of the previous package. |
-| `python -B install.py rollback` | Restore program files from the snapshot if available. Check the restored version with `doctor`. |
-| `python -B install.py uninstall` | Remove the managed package and its rollback snapshot. |
+```sh
+python -B install.py update
+python -B install.py doctor
+```
 
-All three commands preserve preferences, task records and project files. Rollback restores only program files. Save local changes separately and restore the original installation before updating. If the installer reports an unmanaged folder, symlink or Windows junction, check the target and original install method. For missing or extra source files, extract a fresh copy from the verified ZIP. Keep personal files outside `skills/mailpilot/`.
+The installer verifies the replacement and saves one snapshot of the previous version. Check the version and path, restart Codex and use `$mailpilot /dashboard` in the original conversation to review your records.
+
+**Before rolling back**, check how the older version handles access. To return to 1.1, first request an immediate stop for each affected project on the desktop and confirm revocation of newer permissions. Version 1.1 routes by sender and cannot enforce invitation-only threads. Reauthorize participants under the older rules after rollback.
+
+| Action | Command | Result |
+| --- | --- | --- |
+| Roll back | `python -B install.py rollback` | Restore program files from the previous snapshot. Verify the version with `python -B install.py doctor` and restart Codex. |
+| Remove | `python -B install.py uninstall` | Remove the managed skill and rollback snapshot. |
+
+If the installer reports local changes, save them separately and restore the original files. For an unmanaged folder, symlink or Windows junction, check the destination and original installation method. For missing or extra source files, extract the verified archive into a fresh directory.
 
 ### Alternative methods
 
-Choose one method and use the same tool for removal and updates. External installers and manual copies have their own lifecycle and lack the local installer's checksum receipt.
+Manual copies and third-party tools lack the receipt used by `install.py`. Keep using the original method for updates and removal.
 
-- For **manual installation**, copy the complete `skills/mailpilot/` folder into your skill directory so that the entry point is `mailpilot/SKILL.md`. Include scripts, templates, references and the license.
-- To use the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) with Node.js, run `npx skills add . --skill mailpilot -a codex -g --copy` from this checkout. The initial npx download may require internet access.
-- **Install from GitHub**. Use `npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy` for the default branch. To select the tagged release, ask the [Codex installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) in chat.
+- **Manual copy.** Copy the complete `skills/mailpilot/` folder into your skills directory. Keep the entry point at `mailpilot/SKILL.md` and include scripts, templates, references and the license.
+- **Codex installer.** Ask the [built-in installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) to install the tagged release.
 
   > Use $skill-installer to install MailPilot from https://github.com/CyrusAuyeung/MailPilot/tree/v1.4.0/skills/mailpilot
+
+- **[Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)** requires Node.js. The first `npx` download may require internet access. Choose one source.
+
+  | Source | Command |
+  | --- | --- |
+  | Current checkout | `npx skills add . --skill mailpilot -a codex -g --copy` |
+  | GitHub default branch | `npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy` |

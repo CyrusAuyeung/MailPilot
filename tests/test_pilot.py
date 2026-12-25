@@ -14,7 +14,7 @@ from outbox import Pilot
 from policy import interval, quota_gate, validate, window
 
 OWNER = "pilot@example.org"
-GUEST = "model@example.org"
+GUEST = "lin@example.org"
 
 
 class Flow(unittest.TestCase):
@@ -28,22 +28,22 @@ class Flow(unittest.TestCase):
         self.db = Pilot(self.folder / "state", lambda: self.now)
         self.addCleanup(self.db.con.close)
         self.runop("setup", mailbox=OWNER, owners=[OWNER], settings={"language": "zh", "thread_mode": "sender"})
-        self.runop("project", project="模型", thread="T", root=str(self.root), scope="建筑模型")
+        self.runop("project", project="星野电台", thread="T", root=str(self.root), scope="第七期节目简介和时间表")
         self.g = self.access(GUEST)
 
     def runop(self, action, **data):
         return mailpilot.execute(self.db, action, data)
 
-    def access(self, email, project="模型", **opts):
+    def access(self, email, project="星野电台", **opts):
         return self.runop("grant", project=project, who=email, **opts)["id"]
 
-    def read(self, mid="m1", who=GUEST, text="请用 2 mm", thread="conversation", received=None, **args):
+    def read(self, mid="m1", who=GUEST, text="首播改到周日 19:30", thread="conversation", received=None, **args):
         stamp = self.now if received is None else received
         data = {"id": mid, "thread_id": thread, "internal_date": str(stamp * 1000),
                 "label_ids": ["INBOX"] + (["SENT"] if who == OWNER else []),
                 "payload": {"headers": [
                     {"name": "From", "value": who}, {"name": "To", "value": OWNER},
-                    {"name": "Subject", "value": "Re: 住宅"},
+                    {"name": "Subject", "value": "Re: 第七期首播时间"},
                     {"name": "Authentication-Results",
                      "value": "mx.google.com; dmarc=pass header.from=example.org"}],
                     "mime_type": "text/plain", "body": {"content": text}}}
@@ -54,7 +54,7 @@ class Flow(unittest.TestCase):
         return self.runop("classify", mail=mid, intent="revise", **kwargs)["task"]
 
     def tick(self, **kw):
-        return self.runop("tick", project="模型", **kw)
+        return self.runop("tick", project="星野电台", **kw)
 
     def step(self, t, op, revision=1, **kw):
         return self.runop("transition", task=t, op=op, revision=revision, **kw)
@@ -92,16 +92,16 @@ class Flow(unittest.TestCase):
         self.assertEqual(self.step(t, "start")["revision"], 2)
         self.assertRaises(ValueError, self.step, t, "finish")
         self.step(t, "finish", 2)
-        (self.root / "成果.txt").write_text("2 mm", encoding="utf-8")
+        (self.root / "成果.txt").write_text("19:30", encoding="utf-8")
         v = delivery.snapshot(self.root, ["成果.txt"])["version"]
         o = self.draft("delivery", task=t, version=v, mail="answer")
         args = self.send(o, "sent4")
-        self.assertEqual(Path(args["attachment_files"][0]).read_bytes(), b"2 mm")
+        self.assertEqual(Path(args["attachment_files"][0]).read_bytes(), b"19:30")
         self.assertEqual(self.step(t, "complete")["state"], "done")
         dash = self.runop("dashboard")[0]
         self.assertEqual((dash["done"], dash["received"], dash["files"]), (1, 2, 1))
         self.now += 32 * 86400
-        self.assertEqual(self.runop("prune", project="模型")["redacted"], 2)
+        self.assertEqual(self.runop("prune", project="星野电台")["redacted"], 2)
         self.assertEqual(self.read()["skip"], "recorded")
         self.assertTrue(delivery.verify(self.root, v)["files"])
 
@@ -157,7 +157,7 @@ class Flow(unittest.TestCase):
         self.step(t, "start")
         self.step(t, "finish")
         oid = self.draft("delivery", task=t)
-        self.runop("manage", project="模型", op="shutdown")
+        self.runop("manage", project="星野电台", op="shutdown")
         self.assertRaises(ValueError, self.runop, "claim", out=oid)
         self.assertIsNone(self.tick()["next_minutes"])
 
@@ -220,7 +220,7 @@ class Flow(unittest.TestCase):
         self.access(GUEST, project="b")
         self.assertEqual(self.read("y", thread="new")["skip"], "ambiguous")
         self.assertEqual(self.read("z", project="b")["skip"], "other_project")
-        self.assertEqual(self.read("z")["mail"]["project"], "模型")
+        self.assertEqual(self.read("z")["mail"]["project"], "星野电台")
 
     def test_protected_delivery(self):
         self.runop("manage", op="revoke", grant=self.g)
@@ -338,7 +338,7 @@ class Flow(unittest.TestCase):
     def test_cli(self):
         cmd = [sys.executable, "-B", str(SCRIPTS / "mailpilot.py"), "--home", str(self.folder / "state")]
         result = subprocess.check_output(cmd + ["dashboard"])
-        self.assertEqual(json.loads(result)[0]["project"], "模型")
+        self.assertEqual(json.loads(result)[0]["project"], "星野电台")
         reject = subprocess.run(cmd + ["manage", "-"], input=b'{"op":"shutdown"}', capture_output=True)
         self.assertEqual(reject.returncode, 2)
         self.assertIsNotNone(self.tick()["next_minutes"])

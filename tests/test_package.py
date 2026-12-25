@@ -1,5 +1,6 @@
 """Regression checks for the public release boundary. No real mail or credentials."""
 import io
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -76,3 +77,21 @@ class Release(unittest.TestCase):
             readme.write_text(f"[More]({link})", encoding="utf-8")
             with self.assertRaises(ValueError):
                 package.check_links(self.root)
+
+    def test_podcast_files_match_preview_and_resend(self):
+        files = package.collect(package.ROOT)
+        scenes = json.loads(files["examples/conversations.json"])
+        thread = next(scene for scene in scenes if scene["id"] == "guest")
+        first, revised, resend = (m for m in thread["messages"] if m.get("files"))
+        self.assertEqual([m["version"] for m in (first, revised, resend)], ["v1", "v2", "v1"])
+        self.assertEqual((resend["task"], resend["files"]), (first["task"], first["files"]))
+        self.assertEqual({f["name"] for f in first["files"]}, {"episode.txt", "schedule.csv"})
+        for attachment in first["files"]:
+            original = files["examples/starfield/" + attachment["name"]].decode("utf-8")
+            self.assertEqual(original.count("周六 20:00"), 1)
+            self.assertEqual(len(original.encode("utf-8")), attachment["size"])
+            updated = original.replace("周六 20:00", "周日 19:30")
+            self.assertIn({"name": attachment["name"], "size": len(updated.encode("utf-8"))},
+                          revised["files"])
+            if attachment["name"] == "episode.txt":
+                self.assertIn(revised["sections"][0]["lines"][0], updated)

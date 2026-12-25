@@ -170,10 +170,10 @@ class OutboxMail(unittest.TestCase):
         return self.op("classify", mail=mid, intent=intent, task=task)["task"]
 
     def deliver(self, mid, previous=None):
-        task = self.request(mid, "修改图纸", "revise", previous)
+        task = self.request(mid, "修改节目简介", "revise", previous)
         self.op("transition", task=task, op="start")
-        (self.root / "drawing.txt").write_text(mid, encoding="utf-8")
-        snapshot = delivery.snapshot(self.root, ["drawing.txt"])
+        (self.root / "episode.txt").write_text(mid, encoding="utf-8")
+        snapshot = delivery.snapshot(self.root, ["episode.txt"])
         self.op("transition", task=task, op="finish", revision=1)
         out = self.op("prepare", grant=self.grant, kind="delivery", mail=mid, task=task,
                       version=snapshot["version"], content=dict(model="demo", effort="high"))

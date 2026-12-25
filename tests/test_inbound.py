@@ -24,8 +24,8 @@ AUTH = (
 )
 
 
-def envelope(text="使用 2 mm 木板。", *, sender=GUEST, labels=None, recipient=BOT, auth=AUTH,
-             subject="Re: [MailPilot] Plan", headers=(), kind="text/plain"):
+def envelope(text="首播改到周日 19:30。", *, sender=GUEST, labels=None, recipient=BOT, auth=AUTH,
+             subject="Re: [MailPilot] Starfield Radio", headers=(), kind="text/plain"):
     fields = [("fRoM", sender), ("To", recipient), ("Subject", subject)]
     if auth is not None:
         fields.append(("Authentication-Results", auth))
@@ -62,7 +62,7 @@ class InboxTest(unittest.TestCase):
                                        ("Date", "Sun, 10 Oct 1999 00:00:00 +0000")])
         self.assertEqual(item, {
             "id": "G35-ab", "thread": "t42", "sender": GUEST, "time": 1798100010,
-            "subject": "Re: [MailPilot] Plan", "text": "使用 2 mm 木板。",
+            "subject": "Re: [MailPilot] Starfield Radio", "text": "首播改到周日 19:30。",
             "attachments": [], "sent": False,
         })
         self.assertEqual(self.candidate(labels=[])["sender"], GUEST)
@@ -240,7 +240,7 @@ class InboxTest(unittest.TestCase):
 class AttachmentRefreshTest(unittest.TestCase):
     def setUp(self):
         self.msg = envelope(kind="multipart/mixed")
-        self.part = {"filename": "试飞.txt", "mime_type": "text/plain", "part_id": "1",
+        self.part = {"filename": "简介.txt", "mime_type": "text/plain", "part_id": "1",
                      "read_attachment_supported": True, "body": {"attachment_id": "old", "size": 5}}
         self.msg["payload"]["parts"] = [
             {"mime_type": "text/plain", "body": {"content": "修改附件"}},
@@ -249,7 +249,7 @@ class AttachmentRefreshTest(unittest.TestCase):
         self.admitted = {**verify(self.msg, BOT), "state": "accepted"}
         self.part["body"]["attachment_id"] = "latest"
         self.download = {"message_id": self.msg["id"], "attachment_id": "latest",
-                         "filename": "试飞.txt", "mime_type": "text/plain; charset=utf-8",
+                         "filename": "简介.txt", "mime_type": "text/plain; charset=utf-8",
                          "size_bytes": 5, "content_truncated": False}
 
     def test_refresh_compares_full_envelope_and_fresh_token(self):
@@ -290,7 +290,7 @@ class AttachmentRefreshTest(unittest.TestCase):
         for token in (None, "cut...", "cut…", "cut[truncated]"):
             self.part["body"]["attachment_id"] = token
             self.assertEqual(attachment(self.msg, BOT, self.admitted, 0),
-                             {"message_id": self.msg["id"], "filename": "试飞.txt"})
+                             {"message_id": self.msg["id"], "filename": "简介.txt"})
         other = deepcopy(self.part)
         other.update(filename="other.txt", part_id="2", body={"attachment_id": "other", "size": 5})
         self.msg["payload"]["parts"].append(other)

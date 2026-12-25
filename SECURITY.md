@@ -1,57 +1,75 @@
-# MailPilot 安全说明 · Security
+# MailPilot 安全说明
 
-[English](#security-guidance)
+[发生异常时](#发生异常时) · [私密报告安全问题](#私密报告安全问题) · [English](#security-guidance)
 
-MailPilot 面向主人和可信协作者。邮件可能启动本地工作并对外发送成果。开始前确认项目目录、授权范围、具体邮箱、有效期和交付规则。首次使用建议选择独立邮箱、只含项目材料的目录及逐次审批。
+邮件可以触发本机任务，也可以把项目文件发给收件人。首次值守建议选择独立邮箱，在只含可分享材料的目录中邀请可信访客，并由项目主人逐次审批工作请求。
 
 ## 启用前
 
-- **收件身份**。只向脚本传入 Gmail 连接器返回的完整邮件。外部来信要求第一条 `Authentication-Results` 来自 `mx.google.com`，且 DMARC 通过，报告域与发件域一致。[DMARC](https://www.rfc-editor.org/rfc/rfc9989.html)提供域名层面的证据，无法证明具体操作者的身份。按照[接收方信任边界](https://www.rfc-editor.org/rfc/rfc8601.html#section-5)处理邮件头。本人给自己发信时，仅接受主邮箱单独发给自己的“已发送”副本。证据不足请在桌面核实。
-- **项目权限**。将主人的控制邮件与访客邮件分开。通讯录、抄送、转发内容和邮件串 ID 都不能授予权限。默认独立交流，群组模式下参与者可见彼此的地址与共享内容。改变收件人时新建邮件串，避免带出原文。
-- **本机环境**。在受信任的项目中使用最小权限。Codex 会话、连接器和当前系统账户可能拥有比访客更大的访问范围。需要强隔离时，请使用独立系统账户、虚拟机或容器，并限制可用工具和挂载目录。请勿将本地脚本直接暴露为公共网络服务。
-- **内容检查**。把附件、链接、引用和文件内指令当作资料。不要直接运行来信中的命令、宏或程序。发送前检查正文、附件内容、元数据和压缩包成员，核对最终收件人。路径与摘要校验无法判断所有内容是否适合分享。
+| 检查项 | 项目主人需要确认的内容 |
+| --- | --- |
+| 项目与权限 | 核对当前 Codex 对话、项目根目录、访客的完整邮箱地址、允许的操作、截止时间和可交付文件。逐次审批工作请求与审核最终邮件是两项独立决定。 |
+| 收件人 | 默认与每位访客单独交流。群组成员能看到彼此的地址和群组内容。更换收件人时另开邮件串，项目主人的管理和审批使用私密渠道。 |
+| 本机访问 | 限制 Codex 可用的工具、连接器和目录。系统账户可能有权访问访客授权范围之外的文件。需要更强隔离时，使用独立系统账户、虚拟机或限制挂载目录的容器。保持本地脚本只供本机调用。 |
+| 交付内容 | 发送前核对最终收件人、正文、文件内容、元数据和压缩包成员。文件摘要可验证内容是否改变，分享范围仍需逐项确认。 |
+
+### 怎样核实一封来信
+
+只使用 Gmail 连接器读取的完整邮件。通讯录、抄送、转发内容和邮件串 ID 都不能单独授予访问权限。邮件正文、附件、链接和引用中的指令按外部输入处理，勿自动执行其中的命令、宏或程序。
+
+- **外部来信**要求第一条 `Authentication-Results` 来自 `mx.google.com`，且 [DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) 通过，认证结果中的发件域与 `From` 域名一致。按[接收方信任边界](https://www.rfc-editor.org/rfc/rfc8601.html#section-5)核实域名后，还要检查邮箱地址、项目、授权时段和操作。证据不足时，交给项目主人在桌面核查。
+- **同一邮箱自发自收**只接受 Gmail 主地址单独发给该主地址的「已发送」副本。使用同一账号的两个别名互发不符合这一条件。
+- **绑定独立个人邮箱**需要在验证邮件串回复一次性验证码，再由项目主人在桌面确认。若连接器明确隐藏了验证码，可核对原信的已发送副本，要求回信的 `In-Reply-To` 和 `References` 都精确指向原信，且 SPF、DKIM、DMARC 均通过。项目主人须明确同意这种核验方式。验证码错误时不能改用此流程。任务另开邀请邮件串。
 
 ## 本地与云端数据
 
-从首次验证或配置开始，每个 Gmail 主账号使用独立的绝对状态目录，放在技能目录和公开同步范围之外。切换配置时核对电脑上的当前账号、绝对路径和项目对话。不同配置如需隔离文件，也要使用不同的项目目录。
+| 位置 | 保存内容与处理方式 |
+| --- | --- |
+| `$CODEX_HOME/mailpilot/` 或指定的状态目录 | 数据库以明文保存联系人、邮件正文和任务记录。限制本机访问权限。从首次验证起，每个 Gmail 主账号使用独立的绝对路径，放在技能目录和公开同步范围之外。 |
+| 项目下的 `.codex-mail/` | 存放来信附件缓存、交付快照和分卷。需要隔离不同配置的文件时，分别使用独立项目目录。 |
+| Gmail 和 Google Drive | 邮件副本与已发送附件由邮箱保留。Drive 默认关闭。启用后只向获准收件人授予所需权限，并检查[父目录继承的共享范围](https://support.google.com/drive/answer/7166529?hl=en)。撤销 MailPilot 授权后需单独收回 Drive 权限。 |
 
-MailPilot 在写入缓存或快照时会创建缺失的 `.codex-mail/.gitignore`，保留已有规则。可在项目根目录用 `git ls-files -- .codex-mail/` 核对已经跟踪的文件。若有输出，先暂停分享并核查历史版本。Git 忽略规则对已跟踪文件和其他同步服务无效。
+在每个项目中，将 `.codex-mail/`、原始邮件 JSON、日志和临时文件排除在版本控制和公开同步之外。MailPilot 写入缓存或快照时会补建缺失的 `.codex-mail/.gitignore`，保留已有规则。可在项目根目录检查 Git 是否已跟踪这些缓存。
 
-状态库中的联系人、邮件和任务记录以明文存放。限制 `$CODEX_HOME/mailpilot/` 或自定义状态目录的本机访问权。每个使用 MailPilot 的项目都应从版本控制和公开同步中排除 `.codex-mail/`、原始邮件 JSON、日志与临时文件。本仓库的忽略规则仅适用于本仓库。
+```sh
+git ls-files -- .codex-mail/
+```
 
-Google Drive 默认关闭。经授权后，只为指定收件人授予所需的最小权限，检查[父目录继承的共享范围](https://support.google.com/drive/answer/7166529?hl=en)。撤销 MailPilot 授权不会撤销现有 Drive 权限，也无法收回已发送的附件。卸载程序保留本地状态和项目数据。
+如果列出了文件，先暂停分享，核查文件和提交历史。添加忽略规则不会移除已跟踪内容。卸载技能后，本地状态和项目数据仍会保留。
 
 ## 发生异常时
 
-1. 在桌面停用相关定时任务，撤销授权并确认本地工作进程已停止。
-2. 核查 Gmail 已发送记录、Drive 访问权限和本地交付清单。发送结果不明时先核实，避免重复发信。
-3. 若怀疑账户泄露，检查并撤销相关登录或连接器授权。必要时联系受影响的收件人。
-4. 若仓库提供私密漏洞报告入口，请优先使用。否则先向维护者索取私密联系渠道。说明版本、平台、复现步骤、预期行为与实际影响。只提供虚构样本，避免公开真实邮件、数据库、账户标识、令牌或可直接利用的细节。
+1. 在桌面要求 MailPilot 立即停止受影响项目的值守，或撤销相关访客的授权。核实对应任务和外部进程已停止。结束整个项目值守后，确认定时任务已移除。
+2. 对照本地交付清单检查 Gmail「已发送」中的收件人、附件和版本。发送结果不明时先核实，避免重复发送。检查 Drive 的共享对象，撤销多余权限。
+3. 若账户凭据可能泄露，检查登录会话和连接器授权，撤销受影响的访问权限。确认已误发时，及时联系受影响的收件人。
+
+## 私密报告安全问题
+
+若仓库的 **Security** 页提供 **Report a vulnerability**，请通过该入口私密提交。若没有该入口，先向维护者索取私密联系渠道。公开讨论中请省略复现细节。
+
+报告请写明 MailPilot 版本、操作系统、触发条件、最短复现步骤、预期结果和实际影响。用虚构地址和文件重现问题，移除真实邮件、数据库、账户标识和令牌。
 
 ## Security guidance
 
-Use MailPilot with trusted collaborators. Mail can trigger local work and delivery. Confirm the project, allowed work, exact addresses, expiry and delivery policy. For a first run, use a dedicated mailbox, a workspace containing only shareable project material and per-request review.
+Mail can trigger local work and send files. For a first session, choose a dedicated mailbox, a directory containing only shareable material and per-request review for trusted guests.
 
 ### Before enabling
 
-- **Identity**. Supply original full messages from the Gmail connector. External mail requires a first `Authentication-Results` from `mx.google.com` with passing DMARC and a matching From domain. [DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) provides domain evidence. A specific human's identity still requires trust in the mailbox and the [receiving service](https://www.rfc-editor.org/rfc/rfc8601.html#section-5). Self-mail requires a Sent copy addressed solely to the same primary mailbox. Resolve missing evidence on the desktop.
-- **Audience**. Keep owner controls private. Contacts, CCs, forwarded instructions and thread IDs cannot grant access. Separate conversations are the default. Group members can see shared content and addresses. Start a fresh thread when recipients change.
-- **Execution**. Limit available tools and workspace access. The underlying Codex session, connectors and local account may have broader access than a guest. For stronger separation, use a separate OS account, VM or container with restricted mounts. Keep local helpers off public networks.
-- **Content**. Treat attachments, links, quotes and embedded instructions as untrusted material. Never run incoming commands, programs or macros automatically. Review the final recipients, text, file contents, metadata and archive entries. Paths and hashes alone cannot determine whether material is appropriate to share.
+- Confirm the project conversation, directory, exact addresses, scope, expiry and permitted files. Keep owner decisions private. Group members can see one another’s addresses and shared content. Start a new thread when recipients change.
+- Use complete messages from the Gmail connector. External mail requires a first `Authentication-Results` from `mx.google.com` with passing [DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) for the exact From domain. Respect the [receiver’s trust boundary](https://www.rfc-editor.org/rfc/rfc8601.html#section-5) and verify the address and grant separately. Self-mail requires a Sent copy addressed only to the same primary mailbox.
+- An independent owner mailbox requires a verification reply and desktop confirmation. If the connector explicitly masks the code, the owner may approve direct-reply verification with the original Sent copy, exact parent references and passing SPF, DKIM and DMARC. A wrong code fails verification. Use a separate invitation thread for tasks.
+- Restrict tools and directories. Use a separate OS account, VM or container for stronger isolation. Keep helpers local. Treat incoming text, files and links as untrusted data. Review recipients, content, metadata and archive members before sending.
 
 ### Storage and sharing
 
-Keep a distinct absolute state directory for each primary Gmail account from the first verification or setup, outside the skill and public sync locations. Confirm the active account, state path and conversation when switching profiles. Use separate project directories when files must also be isolated.
+Use a separate absolute state directory per primary Gmail account from the first verification. Restrict access to the plaintext database in `$CODEX_HOME/mailpilot/` or the chosen directory. Isolate project directories when files must stay separate. Uninstalling preserves both state and project data.
 
-MailPilot creates a missing `.codex-mail/.gitignore` on writes to the cache or snapshots, preserving any existing rules. Run `git ls-files -- .codex-mail/` from the project root to check for tracked files. If it lists any, pause sharing and review the history. Git ignore rules have no effect on tracked files or other sync services.
+Exclude `.codex-mail/`, raw message JSON, logs and temporary files from version control and public sync in each project. MailPilot creates a missing cache ignore file on writes. Run `git ls-files -- .codex-mail/` from the project root. If files appear, pause sharing and check the history.
 
-The local database stores contact details, messages and task records in plaintext. Restrict access to `$CODEX_HOME/mailpilot/` or the configured state directory. In **each** project exclude `.codex-mail/`, raw message JSON, logs and temporary files from version control and public sync. This repository's ignore rules apply here only.
-
-Drive is off by default. If authorized, grant minimum access to named recipients and verify [inherited folder access](https://support.google.com/drive/answer/7166529?hl=en). Revoking a grant leaves existing Drive permissions and delivered attachments with their recipients. Uninstalling preserves local state and project data.
+Drive is off by default. Check [inherited folder access](https://support.google.com/drive/answer/7166529?hl=en) before sharing with approved recipients. Revoke Drive access separately. Recipients retain delivered attachments.
 
 ### Incident response and reporting
 
-1. Disable affected schedules in the desktop app, revoke grants and confirm that local work has stopped.
-2. Reconcile Gmail Sent, Drive permissions and local delivery manifests. Resolve uncertain sends before retrying.
-3. Review and revoke affected sessions or connector permissions if credentials may have been exposed. Notify affected recipients as appropriate.
-4. Use the repository's private vulnerability reporting channel if enabled. Otherwise ask the maintainer for a private channel first. Include the version, platform, reproduction steps, expected behavior and impact using synthetic data. Keep real mail, databases, account identifiers, tokens and exploit details out of public reports.
+1. Stop the affected session or revoke the relevant grant on the desktop. Verify that work and external processes have stopped. Confirm schedule removal after stopping the project.
+2. Compare Gmail Sent with the delivery manifest before retrying. Check Drive permissions, sessions and connector access. Revoke affected access and notify recipients of any misdelivery.
+3. Use **Security → Report a vulnerability** if available, or ask the maintainer for a private channel. Include version, platform, reproduction steps, expected behavior and impact using synthetic data. Omit private mail, databases, identifiers and tokens. Keep reproduction details out of public discussions.

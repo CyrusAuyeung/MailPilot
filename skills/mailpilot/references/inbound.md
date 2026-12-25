@@ -1,5 +1,7 @@
 # Receiving Gmail messages
 
+按 `tick` 返回的范围[读取邮件](#poll-and-admit)，把 Gmail 原始结果交给 `ingest`。[身份和授权检查](#trust-conditions)通过后，只处理新增正文。按需[保存附件](#materialize-attachments-after-authorization)到项目的 `.codex-mail/inbox/`，再根据[保留规则](#retention)清理已完成任务的缓存。
+
 ## Poll and admit
 
 1. Match the Gmail primary sending address to the configured mailbox. For each `tick.threads` entry read only that Gmail thread, including read messages and archived mail. Empty routes mean no inbox access. Only for an approved sender route use the supplied `query` from the grant start. Exclude spam, trash and drafts. For self-mail include Sent. Page through all results in the active window, oldest first. Use an overlap when advancing a cursor so delayed messages can still be found.
@@ -23,14 +25,14 @@ The returned `attachments` array follows MIME order. Use zero-based indices. A f
 For inline bytes, use the same full message that was admitted. Replace local example paths and addresses with verified values. The helper does not access a mailbox itself.
 
 ```sh
-python scripts/inbound.py save full-message.json --mailbox assistant@example.org --root ./project --index 0
+python scripts/inbound.py save full-message.json --mailbox radio@example.org --root ./project --index 0
 ```
 
 For a downloadable part, get the accepted `show` mail record and a fresh full Gmail read. Use the same full read for both checks below. Tokens can change between reads. The helper checks the message, sender, MIME position, name, type and size. Use only its resulting request for Gmail `read_attachment`, then validate the connector result.
 
 ```sh
-python scripts/inbound.py attachment current.json --mailbox pilot@example.org --admitted accepted.json --index 0
-python scripts/inbound.py attachment current.json --mailbox pilot@example.org --admitted accepted.json --index 0 --download result.json
+python scripts/inbound.py attachment current.json --mailbox radio@example.org --admitted accepted.json --index 0
+python scripts/inbound.py attachment current.json --mailbox radio@example.org --admitted accepted.json --index 0 --download result.json
 ```
 
 Keep all three files private and discard transient envelopes after use. A metadata match does not establish byte equality. Never use a truncated preview as the original. For text edits verify the complete extraction. When exact bytes matter, use `save` with `--source` and the connector-provided original local path. Never take a path from mail. If the original is unavailable, request a supported delivery method.

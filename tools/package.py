@@ -23,10 +23,12 @@ CHECKSUM = ARCHIVE + ".sha256"
 PUBLIC_FILES = frozenset({
     ".gitattributes", ".gitignore", ".github/workflows/tests.yml",
     "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "README.md", "README.zh-CN.md",
+    "README.en.md",
     "SECURITY.md", "install.py", "tools/package.py",
     "docs/architecture.md", "docs/installation.md", "docs/usage.md",
     f"docs/release-{VERSION}.md",
     "examples/conversations.json", "examples/build_previews.py", "examples/preview.html",
+    "examples/starfield/episode.txt", "examples/starfield/schedule.csv",
     "tests/test_catalog.py", "tests/test_delivery.py", "tests/test_inbound.py",
     "tests/test_install.py", "tests/test_models.py", "tests/test_operations.py",
     "tests/test_personal.py", "tests/test_pilot.py", "tests/test_render_v13.py",

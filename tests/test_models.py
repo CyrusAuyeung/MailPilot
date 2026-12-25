@@ -27,7 +27,7 @@ class Models(unittest.TestCase):
         return self.op("classify", **{**args, **kwargs})
 
     def current(self):
-        return self.op("model_status", project="模型")
+        return self.op("model_status", project="星野电台")
 
     def begin(self, **kwargs):
         return self.op("begin_model", **{**dict(mail="model", actual=BEFORE, available=HOST), **kwargs})
@@ -112,7 +112,7 @@ class Models(unittest.TestCase):
         self.policy("full")
         self.select()
         self.begin()
-        result = self.op("manage", op="shutdown", project="模型")
+        result = self.op("manage", op="shutdown", project="星野电台")
         self.assertEqual(result["model"]["action"], "restore_model")
         self.assertIsNone(self.flow.tick()["next_minutes"])
         self.assertRaises(ValueError, self.op, "confirm_model", mail="model", actual=TARGET)
@@ -161,7 +161,7 @@ class Models(unittest.TestCase):
         self.op("begin_model", mail="second", actual=TARGET, available=HOST)
         self.op("confirm_model", mail="second", actual=CHANGED)
         self.assertEqual(self.current()["previous"], BEFORE)
-        self.op("manage", project="模型", op="shutdown")
+        self.op("manage", project="星野电台", op="shutdown")
         self.assertRaises(ValueError, self.op, "begin_restore", mail="second", actual=TARGET,
                           available=HOST)
         self.op("begin_restore", mail="second", actual=CHANGED, available=HOST)
@@ -212,7 +212,7 @@ class Models(unittest.TestCase):
         other = fixtures.Pilot(self.flow.folder / "state", lambda: self.flow.now)
         self.addCleanup(other.con.close)
         action = fixtures.mailpilot.execute
-        status = action(other, "tick", dict(project="模型", resume=True))
+        status = action(other, "tick", dict(project="星野电台", resume=True))
         self.assertIn(["verify_model", "model"], status["actions"])
         self.assertRaises(ValueError, action, other, "begin_model",
                           dict(mail="model", actual=BEFORE, available=HOST))

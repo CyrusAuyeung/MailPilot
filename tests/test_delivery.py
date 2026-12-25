@@ -62,7 +62,7 @@ class Snapshots(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        self.files = ["first.pdf", "second.dwg", "图册.pdf"]
+        self.files = ["first.pdf", "second.wav", "节目单.pdf"]
         for index, filename in enumerate(self.files):
             (self.root / filename).write_bytes(bytes([index]) * 250)
 
@@ -87,8 +87,8 @@ class Snapshots(unittest.TestCase):
 
     def test_automatic_volumes_roundtrip_and_invalid_sets(self):
         original = os.urandom(2000)
-        (self.root / "模型.dwg").write_bytes(original)
-        version = d.snapshot(self.root, ["模型.dwg"], limit=320)["version"]
+        (self.root / "录音.wav").write_bytes(original)
+        version = d.snapshot(self.root, ["录音.wav"], limit=320)["version"]
         result = d.verify(self.root, version)
         paths = [self.root / e["path"] for message in result["emails"] for e in message]
         self.assertGreater(len(paths), 1)
@@ -100,7 +100,7 @@ class Snapshots(unittest.TestCase):
                 d.join(parts, dest, digest, len(original))
             self.assertFalse(dest.exists())
         d.join(paths[::-1], dest, checksum, len(original))
-        self.assertEqual((dest / "模型.dwg").read_bytes(), original)
+        self.assertEqual((dest / "录音.wav").read_bytes(), original)
 
     def test_snapshot_verification_detects_edits_and_manifest_escape(self):
         export = d.snapshot(self.root, self.files)
@@ -146,7 +146,7 @@ class Snapshots(unittest.TestCase):
         except OSError:
             return  # Symlink creation requires a separate privilege on some Windows hosts.
         with self.assertRaises(ValueError):
-            d.inspect_file(self.root, "link/second.dwg")
+            d.inspect_file(self.root, "link/second.wav")
 
     def test_filtered_zip(self):
         name = "deliverables.zip"

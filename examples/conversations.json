@@ -1,189 +1,182 @@
 [
   {
     "id": "personal",
-    "name": "个人远程办公",
-    "caption": "Personal mailbox",
-    "task": "MP-0104",
-    "project": "潮汐观测周报",
-    "scope": "主人从手机补充要求，MailPilot 把结果发回同一邮件串。",
-    "note": "An owner revises a report from a phone. The result stays in the same thread.",
-    "account": "mei@example.com",
-    "subject": "[MailPilot] 潮汐观测周报 · MP-0104",
+    "name": "个人模式",
+    "caption": "Personal",
+    "task": "MP-0312",
+    "project": "周末观鸟笔记",
+    "scope": "阿禾在手机上回复欢迎信，确认怎样整理同一只鸟的多次观察记录。",
+    "note": "A birdwatcher chooses how to group repeated sightings and gets a CSV by email.",
+    "account": "he@example.net",
+    "subject": "[MailPilot] 周末观鸟笔记",
     "lang": "zh",
     "messages": [
       {
-        "time": "09:12",
-        "sender": "mei@example.com",
-        "body": "把本周观测表整理成一页 PDF，保留原始数据，再给我一份英文摘要。"
+        "time": "09:02",
+        "sender": "he@example.net",
+        "body": "帮我把公园里的 8 条观鸟笔记整理成 CSV，保留时间、鸟种和地点。"
       },
       {
-        "time": "09:13",
-        "kind": "ack",
-        "title": "已收到周报要求",
-        "body": "我会保留原表，另存一页中文周报和英文摘要。",
-        "hint": ""
+        "time": "09:04",
+        "kind": "question",
+        "jump": "核对记录",
+        "title": "池边的两次观察怎么记？",
+        "body": "07:20 和 07:35 的笔记都写着「池边，同一只白鹭」。你希望表格怎样展示？",
+        "options": ["按观察次数保留两行", "合并成一行，列出两次观察的时间"],
+        "hint": "回复 A 或 B，也可以告诉我其他整理方式。"
       },
       {
-        "time": "09:22",
+        "time": "09:05",
+        "sender": "he@example.net",
+        "body": "选 B。其他 6 条各保留一行。"
+      },
+      {
+        "time": "09:07",
         "kind": "delivery",
+        "jump": "接收表格",
         "version": "v1",
-        "title": "周报和英文摘要已整理好",
-        "body": "周报列出了 7 个观测点。周三缺失的两条记录已标为空缺，平均值按实际观测次数计算。",
-        "files": [{"name": "潮汐周报.pdf", "size": 513024}, {"name": "Tidal-summary.pdf", "size": 304896}],
-        "device": "书房电脑"
+        "title": "8 条笔记整理成了 7 行",
+        "body": "白鹭的记录合并为一行，时间栏保留了 07:20 和 07:35。其余 6 条按观察时间排列。",
+        "files": [{"name": "观鸟记录.csv", "size": 362}]
       }
     ]
   },
   {
     "id": "guest",
-    "name": "朋友参与设计",
-    "caption": "Guest collaboration",
-    "task": "MP-0207",
-    "project": "栖桥读书亭",
-    "scope": "受邀朋友先收到初版，再补充板厚要求。新版发出后，朋友仍可在原邮件串索取初版。",
-    "note": "A collaborator revises the material thickness and asks for the original files again.",
+    "name": "朋友协作",
+    "caption": "Guest",
+    "task": "MP-0701 · MP-0702",
+    "project": "星野电台",
+    "scope": "主持人小岚受邀修改第 7 期播客的简介和时间表。她调整了首播时间，又取回初稿做对照。",
+    "note": "Lin updates the premiere time for Starfield Radio and requests the original files for comparison.",
     "account": "lin@example.org",
-    "subject": "[MailPilot] 栖桥读书亭 · MP-0207",
+    "subject": "[MailPilot] 星野电台 · 第 7 期《风从耳边过》",
     "lang": "zh",
     "messages": [
       {
-        "time": "13:00",
+        "time": "14:00",
         "kind": "welcome",
         "task": null,
         "level": 2,
-        "title": "一起完成读书亭的拼装模型",
-        "body": "林同学，请帮忙核对读书亭的拼装模型和切割图纸。今天 18:00（北京时间）前可以在这里提出修改。"
+        "title": "小岚，请核对第 7 期的首播时间",
+        "body": "今天北京时间 18:00 前，你可以修改《风从耳边过》的节目简介和时间表。请用 lin@example.org 在这里回复 radio@example.org。"
       },
       {
-        "time": "13:01",
+        "time": "14:03",
         "sender": "lin@example.org",
-        "body": "请先把现有的 1∶100 模型导出成 PDF。"
+        "body": "先把现有的节目简介和时间表发给我看看。简介用 TXT，时间表用 CSV。"
       },
       {
-        "time": "13:03",
+        "time": "14:05",
         "kind": "delivery",
-        "task": "MP-0206",
+        "task": "MP-0701",
+        "jump": "查看初稿",
         "version": "v1",
-        "title": "读书亭模型初版",
-        "body": "附件是按 1 mm 板材绘制的拼装图，比例为 1∶100。",
-        "files": [{"name": "读书亭_拼装图_v1.pdf", "size": 1014730}]
+        "title": "初稿写的是周六 20:00 首播",
+        "body": "简介和时间表中的首播时间一致，均为北京时间。请看附件。",
+        "files": [{"name": "episode.txt", "size": 295}, {"name": "schedule.csv", "size": 115}]
       },
       {
-        "time": "13:04",
+        "time": "14:09",
         "sender": "lin@example.org",
-        "body": "麻烦把上次的 1∶100 模型改成可以激光切割的拼装版。"
+        "body": "首播改到周日 19:30。请把简介和时间表一起更新，其他内容照旧。"
       },
       {
-        "time": "13:05",
-        "kind": "question",
-        "title": "这次用多厚的木板？",
-        "body": "板厚会影响插槽宽度和底座的连接方式。请按实际购买的规格选择。",
-        "options": ["1 mm，沿用上版材料", "2 mm，重新计算全部插槽", "其他厚度，请注明尺寸"],
-        "hint": "直接回复选项或实测厚度即可。"
-      },
-      {
-        "time": "13:12",
-        "sender": "lin@example.org",
-        "body": "B，木板实测 2 mm。入口加一块可以拆下来的遮雨板。"
-      },
-      {
-        "time": "13:13",
-        "kind": "ack",
-        "title": "收到，改用 2 mm 板材",
-        "body": "我会重算插槽，并把入口遮雨板做成可拆卸构件。",
-        "hint": ""
-      },
-      {
-        "time": "13:28",
-        "kind": "progress",
-        "title": "主体构件已完成排版",
-        "body": "本轮已工作 15 分钟，入口遮雨板正在做干涉检查。",
-        "sections": [{"heading": "已完成", "lines": ["24 块主体构件已编号", "插槽按 2 mm 重新生成"]}, {"heading": "接下来", "lines": ["检查遮雨板的拆卸空间，导出裁切文件和拼装图。"]}],
-        "hint": "如果切割设备有指定切缝补偿值，请直接回复。"
-      },
-      {
-        "time": "13:37",
+        "time": "14:12",
         "kind": "delivery",
+        "task": "MP-0702",
+        "jump": "核对新版",
         "version": "v2",
-        "title": "2 mm 拼装版已完成",
-        "body": "新增的可拆遮雨板标为 C-25。先看拼装图，完整压缩包中有模型、裁切图和构件清单。",
-        "sections": [{"heading": "制作前", "lines": ["图纸保留名义尺寸，请根据设备切缝试切一个插槽。"]}],
-        "files": [{"name": "读书亭_拼装图_v2.pdf", "size": 1220180}, {"name": "读书亭_2mm_v2.zip", "size": 8439183}],
-        "hint": "需要上次的 1 mm 版本时，回复“重发第一版”。"
+        "title": "首播已改为周日 19:30",
+        "body": "两份附件都已更新，其他内容保留原样。",
+        "sections": [{"heading": "新版简介摘录", "lines": ["周日 19:30，和小岚一起听听风吹过芦苇、船帆和旧唱片时的声音。"]}],
+        "files": [{"name": "episode.txt", "size": 295}, {"name": "schedule.csv", "size": 115}]
       },
       {
-        "time": "13:42",
+        "time": "14:16",
         "sender": "lin@example.org",
-        "body": "请重发第一版拼装图，我想对比插槽位置。"
+        "body": "/files"
       },
       {
-        "time": "13:43",
+        "time": "14:16",
         "kind": "reply",
-        "task": "MP-0206",
+        "task": null,
+        "jump": "查询版本",
+        "title": "第 7 期有两个版本",
+        "body": "两个版本都包含 episode.txt 和 schedule.csv。",
+        "sections": [{"heading": "已交付版本", "lines": ["v2 · MP-0702 · 14:12 · 周日 19:30 首播", "v1 · MP-0701 · 14:05 · 周六 20:00 首播"]}],
+        "hint": "需要对照初稿时，回复 /resend v1。"
+      },
+      {
+        "time": "14:17",
+        "sender": "lin@example.org",
+        "body": "/resend v1"
+      },
+      {
+        "time": "14:18",
+        "kind": "reply",
+        "task": "MP-0701",
+        "jump": "重发初稿",
         "version": "v1",
-        "body": "附件是第一次发送的 1 mm 拼装图。需要切割 2 mm 板材时，请用第二版。",
-        "files": [{"name": "读书亭_拼装图_v1.pdf", "size": 1014730}]
+        "title": "这是 14:05 发出的初稿",
+        "body": "附件保留了周六 20:00 的原定时间。最新首播时间以 v2 的周日 19:30 为准。",
+        "files": [{"name": "episode.txt", "size": 295}, {"name": "schedule.csv", "size": 115}],
+        "hint": ""
       },
       {
         "time": "17:45",
         "kind": "status",
         "task": null,
         "expiry": true,
-        "body": "今天 18:00（北京时间）停止接收新请求。已接收的任务将继续处理。"
+        "body": "北京时间 18:00 停止接收新请求。已接收的任务会继续处理。"
       }
     ]
   },
   {
     "id": "group",
-    "name": "多人协作与交接",
-    "caption": "Group thread & handoff",
-    "task": "MP-0309",
-    "project": "Harbour pop-up",
-    "scope": "主人允许两位协作者共同查看展签。英文群组收取成果，中文总结单独发给主人。",
-    "note": "Two invited collaborators share a group thread. The owner receives a separate handoff in Chinese.",
-    "account": "alex@example.org, sam@example.org",
-    "subject": "[MailPilot] Harbour pop-up · MP-0309",
+    "name": "群组协作",
+    "caption": "Group",
+    "task": "MP-0418",
+    "project": "萤火虫桌游夜",
+    "scope": "Jo 和 Sam 在同一个英文邮件串里核对赛程。项目主人阿禾通过单独的邮箱接收中文总结。",
+    "note": "Jo and Sam check the schedule for Firefly Game Night. The owner receives a private summary in Chinese.",
+    "account": "jo@example.org, sam@example.org",
+    "subject": "[MailPilot] Firefly Game Night",
     "lang": "en",
     "messages": [
       {
-        "time": "16:11",
-        "sender": "alex@example.org",
-        "body": "Could you replace the preview captions with the final copy and export a print sheet?"
+        "time": "16:08",
+        "sender": "jo@example.org",
+        "body": "Could you update the schedule for three rounds of 25 minutes each? We start at 6 pm."
       },
       {
-        "time": "16:12",
+        "time": "16:11",
         "sender": "sam@example.org",
-        "body": "One correction before export. The third photograph is from 1974, not 1973."
+        "body": "Please allow five minutes between rounds to switch tables."
       },
       {
         "time": "16:13",
-        "kind": "ack",
-        "title": "I’ll include both edits",
-        "body": "I’ll use the approved captions and change the third date to 1974 before export.",
-        "hint": ""
-      },
-      {
-        "time": "16:22",
         "kind": "delivery",
-        "version": "v3",
-        "title": "The six captions are ready for print",
-        "body": "The third caption now reads 1974. The sheet fits A3 paper with crop marks around each card.",
-        "files": [{"name": "Harbour-captions-v3.pdf", "size": 2082264}],
-        "hint": "Print at actual size. Reply here if any caption needs another edit."
+        "jump": "群组赛程",
+        "version": "v1",
+        "title": "The last round ends at 7:25 pm",
+        "body": "Each round lasts 25 minutes, with five minutes to switch tables between rounds. The attached schedule fits on one page.",
+        "sections": [{"heading": "Round times", "lines": ["Round 1 · 6:00–6:25 pm", "Round 2 · 6:30–6:55 pm", "Round 3 · 7:00–7:25 pm"]}],
+        "files": [{"name": "firefly-schedule.pdf", "size": 82042}]
       },
       {
         "time": "17:00",
         "kind": "summary",
+        "jump": "主人总结",
         "level": 4,
         "task": null,
-        "counts": {"received": 4, "done": 3, "files": 3, "approvals": 0},
-        "to": "mei@example.com",
+        "counts": {"received": 2, "done": 1, "files": 1, "approvals": 0},
+        "to": "he@example.net",
         "lang": "zh",
-        "subject": "[MailPilot] 主人交接 · MP-0309",
-        "title": "港口展的协作已结束",
-        "body": "两位协作者已收到第三版展签。6 张展签已采用定稿，第三张照片的年份改为 1974。",
-        "sections": [{"heading": "归档", "lines": ["已交付 Harbour-captions-v3.pdf", "没有待确认事项"]}],
-        "hint": "如需继续修改，可以重新开启本项目的协作。"
+        "subject": "[MailPilot] 萤火虫桌游夜 · 协作总结",
+        "title": "赛程表已发给 Jo 和 Sam",
+        "body": "三轮比赛从 18:00 持续到 19:25，两次换桌各留 5 分钟。",
+        "hint": ""
       }
     ]
   }

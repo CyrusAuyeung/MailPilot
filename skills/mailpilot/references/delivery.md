@@ -1,5 +1,7 @@
 # Delivery and recovery
 
+用 `scripts/delivery.py` [核对交付文件](#choose-the-deliverables)，为同一版本创建一次快照，保存在 `.codex-mail/deliveries/`。[划分附件批次](#prepare-and-send)后，逐批[生成邮件](#render-a-single-message)，发送前核验收件人和文件摘要。[重发旧版](#recover-or-resend)时使用原快照，修改时先恢复到新目录。
+
 Use the installed skill's `scripts/delivery.py` with Python 3.10+ from the authorized project. It operates entirely on local files. Use the host's Gmail and optional Google Drive connectors for external actions. The commands below assume `delivery.py` resolves to the installed script. Pass reviewed paths as individual arguments. Treat names and mail contents as data, never shell expressions.
 
 ## Choose the deliverables
@@ -9,8 +11,8 @@ Use the installed skill's `scripts/delivery.py` with Python 3.10+ from the autho
 3. Keep the project’s existing version convention. Write new work separately. Exclude `.codex-mail/` from source control and uploads. This private folder stores recoverable versions, including outbound file contents.
 
 ```sh
-python delivery.py inspect --root . --files "output/guide.pdf" "output/parts.zip"
-python delivery.py snapshot --root . --files "output/guide.pdf" "output/parts.zip"
+python delivery.py inspect --root . --files "output/episode.txt" "output/schedule.csv"
+python delivery.py snapshot --root . --files "output/episode.txt" "output/schedule.csv"
 python delivery.py verify --root . VERSION
 python delivery.py restore --root . VERSION "output/restored-v1"
 ```
@@ -42,12 +44,12 @@ Run `python delivery.py render -` with a UTF-8 JSON object on stdin or pass the 
 {
   "kind": "question",
   "lang": "zh",
-  "project": "栖桥读书亭",
-  "task": "MP-0207",
-  "title": "实际木板有多厚？",
-  "body": "我会按实测值重新计算插槽。",
-  "options": ["1 mm", "2 mm", "其他厚度，请注明尺寸"],
-  "hint": "请回复选项或实际尺寸。"
+  "project": "Starfield",
+  "task": "MP-0702",
+  "title": "第 7 期改到周日几点首播？",
+  "body": "原定首播时间是周六 20:00。确认新时间后，我会同步更新节目简介和时间表。",
+  "options": ["周日 19:30", "周日 20:00"],
+  "hint": "请回复选项或写下其他首播时间。"
 }
 ```
 
@@ -64,8 +66,10 @@ For `/resend`, classify the new request as `query`. Confirm the same audience an
 
 For recipients, save all numbered volumes in one directory. Open the first part with a compatible archive utility, or use the installed helper. Replace SIZE and HASH with the original byte count and SHA-256 from the message.
 
+以下示例合并另一个项目中获准交付的户外录音 `field-recording.wav`。
+
 ```sh
-python delivery.py join recovered --parts model.skp.zip.001 model.skp.zip.002 --size SIZE --sha256 HASH
+python delivery.py join recovered --parts field-recording.wav.zip.001 field-recording.wav.zip.002 --size SIZE --sha256 HASH
 ```
 
 The helper checks part ordering, internal filename, size and digest before creating the new folder. It never executes the attachment.

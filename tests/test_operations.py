@@ -23,7 +23,7 @@ class Operations(unittest.TestCase):
         self.f.setUp()
         self.addCleanup(self.f.doCleanups)
         self.op = self.f.runop
-        self.project = "模型"
+        self.project = "星野电台"
 
     def replace_grant(self, **opts):
         self.op("manage", op="revoke", grant=self.f.g)
@@ -250,7 +250,7 @@ class Operations(unittest.TestCase):
         self.assertEqual(self.op("dashboard")[0]["approvals"],0)
 
     def test_restart_and_schedule_cleanup(self):
-        self.op("project",project=self.project,thread="T",root=str(self.f.root),scope="建筑模型",automation="A")
+        self.op("project",project=self.project,thread="T",root=str(self.f.root),scope="第七期节目简介和时间表",automation="A")
         task = self.f.work()
         self.f.step(task,"start")
         self.f.db.con.close()
@@ -271,7 +271,7 @@ class Operations(unittest.TestCase):
 
     def test_shutdown_keeps_the_old_timer_id_until_removal(self):
         self.op("project", project=self.project, thread="T", root=str(self.f.root),
-                scope="建筑模型", automation="old-schedule")
+                scope="第七期节目简介和时间表", automation="old-schedule")
         self.op("manage", op="shutdown", project=self.project)
         self.assertRaisesRegex(ValueError, "previous schedule", self.op, "manage",
                                op="reopen", project=self.project)
