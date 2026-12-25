@@ -1,4 +1,4 @@
 interface:
   display_name: "MailPilot for Codex"
-  short_description: "Continue a Codex project by email or invite a collaborator"
+  short_description: "邀请朋友通过邮件参与 Codex 项目，限时修改和接收文件"
   default_prompt: "Use $mailpilot to set up email collaboration for this Codex conversation."

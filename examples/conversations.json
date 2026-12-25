@@ -1,47 +1,5 @@
 [
   {
-    "id": "personal",
-    "name": "个人模式",
-    "caption": "Personal",
-    "task": "MP-0312",
-    "project": "周末观鸟笔记",
-    "scope": "阿禾在手机上回复欢迎信，确认怎样整理同一只鸟的多次观察记录。",
-    "note": "A birdwatcher chooses how to group repeated sightings and gets a CSV by email.",
-    "account": "he@example.net",
-    "subject": "[MailPilot] 周末观鸟笔记",
-    "lang": "zh",
-    "messages": [
-      {
-        "time": "09:02",
-        "sender": "he@example.net",
-        "body": "帮我把公园里的 8 条观鸟笔记整理成 CSV，保留时间、鸟种和地点。"
-      },
-      {
-        "time": "09:04",
-        "kind": "question",
-        "jump": "核对记录",
-        "title": "池边的两次观察怎么记？",
-        "body": "07:20 和 07:35 的笔记都写着「池边，同一只白鹭」。你希望表格怎样展示？",
-        "options": ["按观察次数保留两行", "合并成一行，列出两次观察的时间"],
-        "hint": "回复 A 或 B，也可以告诉我其他整理方式。"
-      },
-      {
-        "time": "09:05",
-        "sender": "he@example.net",
-        "body": "选 B。其他 6 条各保留一行。"
-      },
-      {
-        "time": "09:07",
-        "kind": "delivery",
-        "jump": "接收表格",
-        "version": "v1",
-        "title": "8 条笔记整理成了 7 行",
-        "body": "白鹭的记录合并为一行，时间栏保留了 07:20 和 07:35。其余 6 条按观察时间排列。",
-        "files": [{"name": "观鸟记录.csv", "size": 362}]
-      }
-    ]
-  },
-  {
     "id": "guest",
     "name": "朋友协作",
     "caption": "Guest",
@@ -177,6 +135,48 @@
         "title": "赛程表已发给 Jo 和 Sam",
         "body": "三轮比赛从 18:00 持续到 19:25，两次换桌各留 5 分钟。",
         "hint": ""
+      }
+    ]
+  },
+  {
+    "id": "personal",
+    "name": "个人模式",
+    "caption": "Personal",
+    "task": "MP-0312",
+    "project": "周末观鸟笔记",
+    "scope": "阿禾在手机上回复欢迎信，确认怎样整理同一只鸟的多次观察记录。",
+    "note": "A birdwatcher chooses how to group repeated sightings and gets a CSV by email.",
+    "account": "he@example.net",
+    "subject": "[MailPilot] 周末观鸟笔记",
+    "lang": "zh",
+    "messages": [
+      {
+        "time": "09:02",
+        "sender": "he@example.net",
+        "body": "帮我把公园里的 8 条观鸟笔记整理成 CSV，保留时间、鸟种和地点。"
+      },
+      {
+        "time": "09:04",
+        "kind": "question",
+        "jump": "核对记录",
+        "title": "池边的两次观察怎么记？",
+        "body": "07:20 和 07:35 的笔记都写着「池边，同一只白鹭」。你希望表格怎样展示？",
+        "options": ["按观察次数保留两行", "合并成一行，列出两次观察的时间"],
+        "hint": "回复 A 或 B，也可以告诉我其他整理方式。"
+      },
+      {
+        "time": "09:05",
+        "sender": "he@example.net",
+        "body": "选 B。其他 6 条各保留一行。"
+      },
+      {
+        "time": "09:07",
+        "kind": "delivery",
+        "jump": "接收表格",
+        "version": "v1",
+        "title": "8 条笔记整理成了 7 行",
+        "body": "白鹭的记录合并为一行，时间栏保留了 07:20 和 07:35。其余 6 条按观察时间排列。",
+        "files": [{"name": "观鸟记录.csv", "size": 362}]
       }
     ]
   }

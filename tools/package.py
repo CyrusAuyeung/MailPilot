@@ -25,7 +25,7 @@ PUBLIC_FILES = frozenset({
     "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "README.md", "README.zh-CN.md",
     "README.en.md",
     "SECURITY.md", "install.py", "tools/package.py",
-    "docs/architecture.md", "docs/installation.md", "docs/usage.md",
+    "docs/architecture.md", "docs/guest.md", "docs/installation.md", "docs/usage.md",
     f"docs/release-{VERSION}.md",
     "examples/conversations.json", "examples/build_previews.py", "examples/preview.html",
     "examples/starfield/episode.txt", "examples/starfield/schedule.csv",

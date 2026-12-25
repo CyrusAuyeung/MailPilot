@@ -1,6 +1,6 @@
 ---
 name: mailpilot
-description: "用 Gmail 继续已有的 Codex 项目，邀请可信联系人限时协作，查询或停止邮件值守，按版本交付文件。用于 MailPilot、邮件协作、邮箱接管当前任务、MailPilot /dashboard 及相关定时检查。Continue a Codex project by email, manage scoped guest access, deliver files, check status or stop monitoring. Ordinary drafting and inbox summaries do not start monitoring."
+description: "通过 Gmail 邀请可信朋友限时参与 Codex 项目，按权限处理反馈、修改和文件交付。也可用个人邮箱继续已有任务。用于 MailPilot、邮件协作、邮件值守、邮箱接管当前任务、MailPilot /dashboard 及相关定时检查。Invite trusted guests to a Codex project by email, manage scoped access, deliver files, continue personal work, check status or stop monitoring. Ordinary drafting and inbox summaries do not start monitoring."
 license: MIT
 ---
 

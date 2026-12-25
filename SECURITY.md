@@ -2,7 +2,17 @@
 
 [发生异常时](#发生异常时) · [私密报告安全问题](#私密报告安全问题) · [English](#security-guidance)
 
-邮件可以触发本机任务，也可以把项目文件发给收件人。首次值守建议选择独立邮箱，在只含可分享材料的目录中邀请可信访客，并由项目主人逐次审批工作请求。
+朋友用自己的邮箱参与项目。项目主人在自己的设备上使用 Codex，保管密码、验证码和登录会话。有关个人账号的使用规则，参见 [OpenAI 账号共享政策](https://help.openai.com/en/articles/10471989-openai-account-sharing-policy)。
+
+## 聊天记录与邮件隐私
+
+邀请只提供邮件协作入口。朋友无法通过邀请打开你的聊天列表或远程操作桌面。`/history` 展示的是对方自己的任务和获准共享的成果，`/dashboard`、`/users` 和 `/usage` 仅供项目主人使用。
+
+Codex 在你选定的对话中处理来信。对话里的私人背景仍可能影响回复或生成的文件。首次邀请时建议这样安排。
+
+1. 用独立的项目对话和目录，只放这次协作需要的材料。限定可用工具和文件权限。
+2. 选择适合对外显示的项目简称、发件地址和设备标签。邮件页脚会显示模型和推理强度。使用 Gmail 别名时，收件人仍可能看到主地址。
+3. 涉及私人材料时，开启交付前审核，检查正文、附件和文件元数据。撤销授权可阻止后续请求，已经发给对方的邮件和文件会留在对方邮箱。
 
 ## 启用前
 
@@ -51,7 +61,15 @@ git ls-files -- .codex-mail/
 
 ## Security guidance
 
-Mail can trigger local work and send files. For a first session, choose a dedicated mailbox, a directory containing only shareable material and per-request review for trusted guests.
+Guests use their own email accounts. Keep passwords, verification codes and signed-in sessions on your own devices. See [OpenAI’s account sharing policy](https://help.openai.com/en/articles/10471989-openai-account-sharing-policy).
+
+### Chat history and email privacy
+
+An invitation provides an email channel. It grants no access to your chat list or remote control of your desktop. The guest’s `/history` covers their work and authorized shared results. Only the owner can use `/dashboard`, `/users` and `/usage`.
+
+Codex uses the selected conversation as context. Private details there can influence a reply or an exported file. Use a separate project conversation and directory with only the necessary material. Choose a shareable project name, sender address and device label. The footer shows the model and reasoning effort. Gmail may reveal the primary address behind an alias.
+
+Enable delivery review for sensitive work. Check the message, attachments and metadata. Revoking access stops future requests. Previously delivered copies stay with their recipients.
 
 ### Before enabling
 

@@ -4,6 +4,8 @@
 
 ## 中文
 
+**只有项目主人需要安装 MailPilot。** 如果你收到了朋友的邀请，请直接查看[如何回复邀请](guest.md)。
+
 安装脚本和本机诊断需要 **Python 3.10 或更高版本**。拿到发布包或源码后，两项操作都可以离线完成。用 `python --version` 检查版本。若系统找不到 `python`，Windows 可用 `py -3`，macOS 和 Linux 可用 `python3`。后续命令沿用同一解释器。
 
 | 当前情况 | 从哪里开始 |
@@ -107,6 +109,8 @@ python -B install.py doctor
   | GitHub 默认分支 | `npx skills add CyrusAuyeung/MailPilot --skill mailpilot -a codex -g --copy` |
 
 ## English
+
+**Only the project owner installs MailPilot.** If a friend invited you, see [how to reply](guest.md#english).
 
 [中文](#中文) · [Maintenance](#maintenance) · [First session](usage.md#first-session) · [v1.4.0 release notes](release-1.4.0.md)
 

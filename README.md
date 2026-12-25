@@ -1,25 +1,43 @@
 # MailPilot for Codex
 
 [![跨平台测试](https://github.com/CyrusAuyeung/MailPilot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/CyrusAuyeung/MailPilot/actions/workflows/tests.yml)
-[English](README.en.md) · [安装与升级](docs/installation.md) · [使用指南](docs/usage.md) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+[English](README.en.md) · [邀请朋友](#邀请朋友) · [我收到了邀请](docs/guest.md) · [安装与升级](docs/installation.md) · [参与开发](CONTRIBUTING.md)
 
-**MailPilot 是一款让你通过邮件继续项目的 Codex 技能。** 离开电脑后，你可以在手机上补充要求、查看进度、接收文件。也可以邀请信任的朋友一起修改稿件。对方只需要邮箱，你在 Codex 桌面端决定谁能改什么、何时结束。
+**让朋友通过邮件参与你的 Codex 项目，无需登录你的账号。**
+
+MailPilot 是一款用于邮件协作的 Codex 技能。你决定邀请谁、开放哪些文件、协作多久。朋友用自己的邮箱回复邀请，就能提出修改、查看进度、取回旧版。
+
+即使朋友在异地，你也无需分享密码、验证码或设备控制权。朋友无法通过邀请浏览你的个人聊天记录。
 
 ## 一次播客改期
 
-虚构播客「星野电台」准备发布第 7 期《风从耳边过》。主持人小岚收到了[节目简介](examples/starfield/episode.txt)和[时间表](examples/starfield/schedule.csv)，两份初稿都写着周六 20:00 首播。
+假设你在用 Codex 筹备虚构播客「星野电台」。主持人小岚临时决定改期。你给她 30 分钟，让她直接核对和修改第 7 期的两份文件。
 
 | 小岚在原邮件串里回复 | 她收到的结果 |
 | --- | --- |
+| 先把现有的节目简介和时间表发给我看看。 | [节目简介](examples/starfield/episode.txt)和[时间表](examples/starfield/schedule.csv)的初稿 v1，都写着周六 20:00 首播 |
 | 首播改到周日 19:30。请把简介和时间表一起更新，其他内容照旧。 | 新版 `episode.txt` 和 `schedule.csv`，两处时间同步更新 |
 | `/files` | 已交付的 v1 和 v2，以及各自的任务编号 |
 | `/resend v1` | 两份初稿，仍写着周六 20:00。新版保留 |
 
-想先看看邮件长什么样？下载[仓库源码](https://github.com/CyrusAuyeung/MailPilot/archive/refs/heads/main.zip)，解压后用浏览器打开 [examples/preview.html](examples/preview.html)。里面有个人整理观鸟笔记、朋友修改播客稿、群组安排桌游夜三组虚构往来，可离线查看。
+如果她接着说「顺便写一下第 8 期的脚本」，这就超出了本次修改范围。MailPilot 会把新增任务交给你审批。
+
+可以[跟着示例试一次](docs/usage.md#首次试用)，也可以[下载源码](https://github.com/CyrusAuyeung/MailPilot/archive/refs/heads/main.zip)，解压后打开 [examples/preview.html](examples/preview.html) 离线查看完整邮件。
+
+## 朋友能看到什么
+
+| 朋友在邮件里能看到 | 由你在 Codex 中管理 |
+| --- | --- |
+| 邀请范围、截止时间、项目简称，以及发给对方的答复和附件 | 项目对话、其他项目、联系人和账户额度 |
+| 自己的任务进度、获准查看的任务记录和文件版本 | 参与者权限、审批决定、交付审核和停止时间 |
+
+邮件页脚会列出模型和推理强度，设置了设备标签时也会显示标签。默认给每位朋友单独发信。启用群组后，成员可以看到彼此的邮箱地址和群组内容。
+
+**第一次邀请时，建议单独开一个项目对话，只放准备分享的材料。** Codex 会使用当前对话的上下文生成回复。如果项目里有私人笔记，可以要求发出文件前先给你审核。详见[聊天记录与邮件隐私](SECURITY.md#聊天记录与邮件隐私)。
 
 ## 安装 v1.4.0
 
-需要 **Python 3.10 或更高版本**。要让 Codex 定时收信，请在桌面端连接 Gmail，确认项目对话支持定时任务，并在值守期间保持电脑唤醒、联网和 Codex 运行。
+**只需在项目主人的电脑上安装。** 准备 Python 3.10 或更高版本，在 Codex 桌面端连接 Gmail，确认项目对话支持定时任务。值守期间保持电脑唤醒、联网和 Codex 运行。受邀的朋友只需使用自己的邮箱。
 
 **首次安装**可以直接把这句话发给 Codex。
 
@@ -36,23 +54,22 @@ python -B install.py doctor
 
 已用该脚本安装过旧版？先停止值守，按[升级指南](docs/installation.md#更新回滚与卸载)用 `update` 升级，再运行 `doctor`。配置与记录保留在原目录。
 
-## 第一次使用
+## 邀请朋友
 
-重启 Codex，打开要继续的项目对话，输入 `$mailpilot`。选择 **快速配置** 核对邮箱、时间、任务范围和额度预留。需要逐次审批、指定模型或设置工作时段时，选择 **完整配置**。
+1. 把[节目简介](examples/starfield/episode.txt)和[时间表](examples/starfield/schedule.csv)复制到新项目。重启 Codex，打开这个项目的对话。
+2. 输入 `$mailpilot`，选择 **快速配置** 核对邮箱、时间、任务范围和额度预留。需要逐次审批或交付前审核时，选择 **完整配置**。
+3. 把下面的示例地址换成朋友实际用来回信的地址，发送这条指令。核对收件人、允许发送的内容和截止时间后，确认发出邀请。
 
-### 自己用
+```text
+$mailpilot 邀请小岚 lin@example.org 以 L2 协作 30 分钟。
+发一封无附件邀请信，只在邀请邮件串里回复。
+允许发送、修改和重发本期的 episode.txt 和 schedule.csv。
+新增任务或切换模型先在桌面问我。
+```
 
-推荐用[两个独立邮箱](docs/usage.md#个人邮箱怎么选)。Codex 连接 Gmail，你用另一个已验证的邮箱回信。同一 Google 账号的两个别名共用一个邮箱。
+朋友收到邀请后，**直接回复原邮件，把新要求写在引用上方**。你可以把[这份简短指南](docs/guest.md)发给对方。
 
-> $mailpilot 开启 30 分钟个人模式。给我的已验证邮箱发一封无附件欢迎信，只在原串回复。允许交付本期节目简介 TXT 和时间表 CSV。结束后在这里汇总。
-
-收到欢迎信后，**直接回复，把新要求写在引用上方**。跟着[首次试用](docs/usage.md#首次试用)可以从空白项目开始，生成初稿、修改时间，再取回旧版。
-
-### 邀请朋友
-
-将[节目简介](examples/starfield/episode.txt)和[时间表](examples/starfield/schedule.csv)复制到新项目，把示例地址换成朋友实际用来回复的邮箱。在该项目对话中输入以下邀请。
-
-> $mailpilot 邀请小岚 lin@example.org 以 L2 协作 30 分钟。发一封无附件邀请信。只允许修改、交付和重发本期的 episode.txt 和 schedule.csv，所有回复都留在邀请串里。新增任务或切换模型先在桌面问我。
+### 选择权限
 
 | 权限 | 以「星野电台」为例 |
 | --- | --- |
@@ -63,7 +80,11 @@ python -B install.py doctor
 
 在桌面输入 `$mailpilot /dashboard` 可查看参与者、待审批事项和剩余时间。到期后默认停止接收新请求，完成并交付已接下的工作。要提前撤销授权并尽快停下，请说「立即停止这个项目的 MailPilot」。
 
-## 运行方式与隐私
+## 个人使用
+
+自己在手机上接着做项目，可以用 [Codex 官方远程功能](https://openai.com/index/work-with-codex-from-anywhere/)切换对话、查看结果和审批操作。习惯用邮件整理需求和附件时，也可以开启 MailPilot [个人模式](docs/usage.md#个人邮箱怎么选)。
+
+## 运行方式与本地数据
 
 Codex 按计划检查 Gmail、理解回信并执行任务。本机的 Python 脚本校验权限、保存文件版本和发件记录。回复速度取决于检查间隔和任务进度。大文件可在你单独授权后通过 Google Drive 交付。
 
@@ -81,4 +102,4 @@ Codex 按计划检查 Gmail、理解回信并执行任务。本机的 Python 脚
 python -B -m unittest discover -s tests
 ```
 
-[贡献指南](CONTRIBUTING.md#从哪里开始) · [发布说明](docs/release-1.4.0.md) · [MIT 许可证](LICENSE) · © 2026 Cyrus Auyeung
+[贡献指南](CONTRIBUTING.md#从哪里开始) · [更新记录](CHANGELOG.md) · [发布说明](docs/release-1.4.0.md) · [MIT 许可证](LICENSE) · © 2026 Cyrus Auyeung

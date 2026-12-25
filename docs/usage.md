@@ -1,59 +1,64 @@
 # MailPilot 使用指南
 
-[English](#english) · [安装与升级](installation.md) · [首次试用](#首次试用) · [快捷指令](#快捷指令) · [常见问题](#常见问题)
+[English](#english) · [我收到了邀请](guest.md) · [安装与升级](installation.md) · [首次试用](#首次试用) · [快捷指令](#快捷指令) · [个人模式](#个人邮箱怎么选) · [常见问题](#常见问题)
 
-在项目的 Codex 对话中设定谁能发邮件、能做什么、何时结束。之后，你和受邀的朋友都可以直接回复邮件，提出修改、查看进度、接收文件。
+**朋友用自己的邮箱就能参与项目。** 你在 Codex 桌面端发出邀请，朋友回复邮件就能提出修改、查进度、收文件。即使身处异地，对方也无需登录你的 ChatGPT 或 Gmail 账号。
 
 ## 第一次使用
 
-打开要继续的项目对话，输入 `$mailpilot`。确认工作用 Gmail 的实际发件主地址、收发权限和当前对话的定时任务功能。若 Google 个人资料地址与发件主地址不同，请在桌面核对两者的用途。
+朋友能看到邀请信、发给自己的回复和文件。发送 `/history` 可查看本人参与的任务和获准共享的成果。朋友无法通过邀请浏览你的 Codex 聊天记录或打开项目目录。
 
-- **快速配置**适合先试一次。选择个人或朋友模式，确认邮箱、语言、项目范围、额度预留、交付内容和截止时间。
-- **完整配置**还可设置访客权限、审批方式、工作时段、提醒、并发任务数、模型选择、文件类型和历史保留时间。
+Codex 会沿用项目对话中的上下文。如果原对话里有私人信息，建议新建一个只放协作材料的项目，在单独的对话中开启 MailPilot。需要把关时，可以要求交付前先在桌面审核文件。
 
-每个项目独立授权。你可以跨项目复用联系人偏好，例如「记住 lin@example.org 是小岚（Lin）。给她的邮件用英文，给我的汇总用中文，节目简介保留中英双语。」
+### 配置项目
 
-### 个人邮箱怎么选
+打开项目对话，输入 `$mailpilot`。核对工作用 Gmail 的发件主地址、收发权限和当前对话的定时任务功能。若 Google 个人资料地址与发件主地址不同，在桌面确认各自用途。
 
-推荐用两个独立邮箱。Codex 连接工作用 Gmail，你用另一个 Gmail、163、QQ 或 Outlook 邮箱回复。两个别名若属于同一 Google 账号，请按单账号方式操作。
+- **快速配置**选择朋友模式，确认朋友的邮箱、语言、权限、任务范围、交付内容、截止时间和额度预留。
+- **完整配置**还可设置审批方式、工作时段、提醒、并发任务数、模型选择、文件类型和历史保留时间。
 
-| 方式 | 回复时的发件地址 | 收件人只填 |
-| --- | --- | --- |
-| 两个独立邮箱 | 已验证的个人邮箱 | 工作用 Gmail 主地址 |
-| 单账号自发自收 | Gmail 主地址 | 同一个 Gmail 主地址 |
-
-**使用独立邮箱**时，先授权 MailPilot 发送一封验证信。在 30 分钟内直接回复，在引用上方只写验证码，再回到桌面对话确认绑定。若 Gmail 隐藏了验证码，MailPilot 会核对原信引用、收发地址和邮件认证结果，请你确认是本人回信并同意采用这些证据。
-
-**使用单账号**时，关闭群组模式，邀请和回复都使用主地址。发任务时请回复欢迎信，把新内容写在引用上方。
+每个项目独立授权。你可以跨项目复用联系人偏好，例如「记住 lin@example.org 是小岚（Lin）。给她的邮件用英文，给我的汇总用中文。」
 
 ## 首次试用
 
-以虚构播客「星野电台」为例，完成一次交付、修改和重发。试用会实际发送邮件。请选择只含可分享材料的项目，完成邮箱验证，并保持电脑唤醒、联网和 Codex 运行。
+邀请虚构播客「星野电台」的主持人小岚协作 30 分钟。她先收到第 7 期《风从耳边过》的两份原稿，再把首播时间从周六 20:00 改到周日 19:30。两处时间都按北京时间计算。
 
-### 1. 在桌面开启个人模式
+### 1. 准备两份原稿
 
-> $mailpilot 用我已验证的个人邮箱开启 30 分钟个人模式。允许发一封无附件欢迎信，只在这个邮件串里答复，交付「星野电台」第 7 期节目简介 TXT 和时间表 CSV。结束后在这里汇总。
+把[节目简介](../examples/starfield/episode.txt)和[时间表](../examples/starfield/schedule.csv)复制到新项目，打开这个项目的 Codex 对话。试用会实际发送邮件，值守期间请保持电脑唤醒、联网和 Codex 运行。
 
-核对项目、收件地址、截止时间和定时检查安排。收到欢迎信后，直接回复该邮件。
+**想先自己试？** 用一个未登记为项目主人的独立邮箱扮演小岚，仍选朋友模式。已登记的主人邮箱会自动获得主人权限。若只想体验收发文件，可直接用[个人模式](#个人邮箱怎么选)。
 
-### 2. 在邮件里索取文件和修改版本
+<a name="3-邀请朋友修改已有稿件"></a>
 
-| 何时发送 | 在引用上方写什么 | 预期结果 |
-| --- | --- | --- |
-| 收到欢迎信 | 「星野电台」第 7 期《风从耳边过》由小岚主持，周六 20:00 首播。请写一段节目简介，另做一行时间表，分别发回 episode.txt 和 schedule.csv。 | 收到第一版的两个附件 |
-| 收到第一版 | 首播改到周日 19:30。请同步修改简介和时间表，其他内容保留，发回新版。 | 两个文件中的首播时间一致 |
-| 收到新版 | `/files` | 查看发给你的已交付版本 |
-| 想对比原稿 | `/resend v1` | 重新收到第一版，首播时间仍是周六 20:00 |
+### 2. 在桌面邀请朋友
 
-每行单独回复一次。若有多项任务，重发时附上 `/files` 列出的任务编号。完成后在桌面输入 `$mailpilot /dashboard` 查看结果，或说「立即停止本项目的 MailPilot，确认定时任务已移除」。
+将 `lin@example.org` 换成朋友实际用来回信的地址。L2 协作者可以导出和修改现有稿件。
 
-### 3. 邀请朋友修改已有稿件
+> $mailpilot 邀请小岚 lin@example.org 以 L2 协作 30 分钟。请发一封无附件邀请信，说明回复方式和截止时间。她可以索取和修改「星野电台」第 7 期的 episode.txt 和 schedule.csv。只在这封邀请的邮件串里答复，按需交付这两个文件的原稿、修订版和重发版本。新增任务或切换模型前请在桌面问我。
 
-把[节目简介](../examples/starfield/episode.txt)和[时间表](../examples/starfield/schedule.csv)复制到新项目，邀请主持人小岚修改首播时间。将 `lin@example.org` 替换为朋友实际用来回复的邮箱。
+发送前核对地址、文件范围、截止时间和定时检查安排。邀请发出后，等小岚用受邀邮箱回复。
 
-> $mailpilot 邀请小岚 lin@example.org 以 L2 协作 30 分钟。允许发一封无附件邀请信。她可以修改本期已有的节目简介和时间表。只在她的邀请邮件串中答复，交付修订后的 TXT 和 CSV。新增任务和切换模型都请先在桌面问我。
+<a name="2-在邮件里索取文件和修改版本"></a>
 
-小岚可以回复「首播改到周日 19:30，请把两份文件一起改好发给我」。若她接着要求写下一期脚本，MailPilot 会先请你审批。
+### 3. 朋友直接回复邀请信
+
+小岚在原邮件串里点「回复」，把新内容写在引用上方。下表每行单独发一封，收到结果后再继续。
+
+| 小岚发出的内容 | 她会收到什么 |
+| --- | --- |
+| 请把本期现有的节目简介和时间表按原样发给我。 | 第一版 `v1`，两份文件都写着周六 20:00 |
+| 首播改到周日 19:30。请把简介和时间表一起更新，其他内容照旧，发回两个文件。 | 第二版 `v2`，两处首播时间同步更新 |
+| `/files` | 已交付的 v1、v2 和对应任务编号 |
+| `/resend v1` | 重新收到周六 20:00 的原稿，保留新版 |
+
+若有多项任务，重发时附上 `/files` 列出的任务编号。工作期间，小岚可以单独回复 `/status` 查进度。
+
+### 4. 主人处理审批和结束值守
+
+如果小岚要求撰写下一期脚本，MailPilot 会暂停这项新请求，等你在桌面决定。你可以在原项目对话中输入 `$mailpilot /dashboard` 查看进度和待审批事项。
+
+30 分钟到期后，MailPilot 停止接收新请求，默认完成已接收的任务。要提前结束，可以说「立即停止本项目的 MailPilot，确认定时任务已移除」。
 
 ## 开启、调整和关闭
 
@@ -82,9 +87,9 @@
 
 | 设置 | 默认行为 |
 | --- | --- |
-| 授权时长 | 个人 8 小时，朋友 4 小时，到期前 15 分钟提醒 |
+| 授权时长 | 朋友 4 小时，个人 8 小时，到期前 15 分钟提醒 |
 | 收信检查 | 均衡模式每 1–15 分钟一次。可选快速 1–3 分钟、节省 5–30 分钟或固定间隔 |
-| 进度汇报 | 持续工作时，个人约每 30 分钟一次，朋友约每 15 分钟一次 |
+| 进度汇报 | 持续工作时，朋友约每 15 分钟一次，个人约每 30 分钟一次 |
 | 等待答复 | 暂停进度汇报，30 分钟后最多提醒一次 |
 
 空闲时检查频率会降低，临近截止时间时会提前检查。静默时段会延后普通通知。可按需设置每日工作时段、任务数上限、最长宽限期或长期授权。
@@ -124,6 +129,25 @@
 | `/users` · `/invite` · `/extend` · `/revoke` | 主人 | 查看参与者、邀请、续期或撤销授权 |
 | `/dashboard` · `/usage` · `/shutdown` | 主人 | 查看面板、查询账户额度或关闭项目值守 |
 
+<a name="1-在桌面开启个人模式"></a>
+
+## 个人邮箱怎么选
+
+如果你想在离开电脑后继续自己的工作，可以开启个人模式。推荐用两个独立邮箱。Codex 连接工作用 Gmail，你用另一个 Gmail、163、QQ 或 Outlook 邮箱回复。两个别名若属于同一 Google 账号，请按单账号方式操作。
+
+| 方式 | 回复时的发件地址 | 收件人只填 |
+| --- | --- | --- |
+| 两个独立邮箱 | 已验证的个人邮箱 | 工作用 Gmail 主地址 |
+| 单账号自发自收 | Gmail 主地址 | 同一个 Gmail 主地址 |
+
+**使用独立邮箱**时，先授权 MailPilot 发送一封验证信。请在 30 分钟内回复，在引用上方只写验证码，再回到桌面对话确认绑定。若 Gmail 隐藏了验证码，MailPilot 会核对原信引用、收发地址和邮件认证结果，请你确认是本人回信并同意采用这些证据。
+
+**使用单账号**时，关闭群组模式，邀请和回复都使用主地址。
+
+在桌面开启个人模式后，直接回复欢迎信。你可以用[同一组原稿](#首次试用)练习修改和重发。
+
+> $mailpilot 开启 30 分钟个人模式。给我已验证的邮箱发一封无附件欢迎信，只在原串回复。允许交付本期节目简介 TXT 和时间表 CSV。结束后在这里汇总。
+
 ## 常见问题
 
 | 现象 | 处理方法 |
@@ -137,47 +161,59 @@
 
 ## English
 
-[中文](#第一次使用) · [Installation](installation.md#english) · [First session](#first-session) · [Commands](#commands) · [Troubleshooting](#troubleshooting)
+[中文](#第一次使用) · [I received an invitation](guest.md#english) · [Installation](installation.md#english) · [First session](#first-session) · [Commands](#commands) · [Personal use](#personal-email) · [Troubleshooting](#troubleshooting)
+
+**Friends can work with you from their own inbox.** Send an invitation from Codex desktop. Your friend can request edits, check progress and receive files from anywhere without signing in to your ChatGPT or Gmail account.
 
 ### Start a session
 
-Open the existing project conversation in Codex and enter `$mailpilot`. Check the primary sending address for the connected Gmail account, permission to read and send mail, and access to scheduling in this conversation. If the Google profile lists a different address, confirm which address to use on the desktop.
+Friends see their invitation, replies and files sent to them. The `/history` command covers work they participated in and results shared with them. An invitation gives them no direct access to your Codex chat history or project directory.
 
-- **Quick setup** covers personal or guest access, email addresses, language, project scope, quota reserves, deliverables and a cutoff.
-- **Full setup** adds guest roles, approvals, daily hours, reminders, parallel work, model selection, file types and retention.
+Codex still works with the context of the project conversation. If it contains personal information, start a separate conversation in a new project containing only the materials you want to share. You can also review files on the desktop before delivery.
 
-Authorize access separately for each project. You can reuse contact preferences across projects. For example, “Remember lin@example.org as Lin. Email Lin in English, summarize for me in Chinese and keep the episode description bilingual.”
+Enter `$mailpilot` in the project conversation. Check the work Gmail account's primary sending address, permission to read and send mail, and access to scheduling in this conversation. If the Google profile lists a different address, confirm which address to use on the desktop.
 
-#### Personal email
+- **Quick setup** lets you choose guest mode and confirm the guest's address, language, role, scope, deliverables, cutoff and quota reserve.
+- **Full setup** adds approvals, daily hours, reminders, parallel work, model selection, file types and retention.
 
-**Two independent mailboxes** work best. Connect your work Gmail to Codex. Authorize a verification email to your personal mailbox, such as a second Gmail, Outlook, 163 or QQ account. Reply within 30 minutes with just the code above the quote. Confirm the binding on the desktop. If Gmail hides the code, MailPilot checks the addresses, original message reference and email authentication. Confirm that you sent the reply and agree to use that evidence.
-
-**Two aliases on the same Google account** share a mailbox. Use the primary Gmail address as both sender and sole recipient and keep group mode off. Reply to the welcome message with your request above the quote.
+Authorize access separately for each project. You can reuse contact preferences across projects. For example, “Remember lin@example.org as Lin. Email Lin in English and send me summaries in Chinese.”
 
 ### First session
 
-This walkthrough sends real email using a fictional podcast, Starfield Radio. Choose a project with material you can share, verify your mailbox and keep Codex running on an awake, connected computer.
+In this 30-minute walkthrough, Lin hosts episode 7 of the fictional podcast Starfield Radio. She requests two files and moves the premiere from Saturday at 20:00 to Sunday at 19:30, Beijing time.
 
-**Start a personal session** in the project conversation.
+**1. Prepare the project**
 
-> $mailpilot Start a 30-minute personal session with my verified mailbox. Send one welcome email without attachments. Reply only in that thread. Return the episode description as TXT and the schedule as CSV for episode 7 of Starfield Radio. Summarize here when done.
+Copy the [episode description](../examples/starfield/episode.txt) and [schedule](../examples/starfield/schedule.csv) into a new project. Open that project in Codex. This walkthrough sends real email. Keep Codex running and your computer awake and online.
 
-Confirm the project, recipient, cutoff and scheduled checks. Send each request as a separate reply above the quoted message.
+To try both sides yourself, invite a second independent mailbox as a guest. Pick one that isn't registered as an owner. Registered owner addresses automatically receive owner permissions. For delivery practice alone, [personal mode](#personal-email) works too.
 
-| When | What to write | What to expect |
-| --- | --- | --- |
-| After the welcome message | Lin hosts episode 7 of Starfield Radio, “Wind in Your Ears.” It premieres Saturday at 20:00. Write a short description and a one-row schedule. Send episode.txt and schedule.csv. | Two attachments with the original time |
-| After the first delivery | Move the premiere to Sunday at 19:30. Update both files, keep everything else and send the new version. | Two files with the new time |
-| After the revision | `/files` | Versions shared with you |
-| To compare with the original | `/resend v1` | The original files showing Saturday at 20:00 |
+**2. Invite your friend from the desktop**
 
-If several tasks match, include the task ID from `/files` in the resend request. Check `$mailpilot /dashboard` privately on the desktop. To end the session early, say “Stop MailPilot for this project now and confirm schedule removal.”
+Replace `lin@example.org` with the address your friend will reply from. An L2 collaborator can export and edit existing material.
 
-**Invite a guest** by copying the original [episode description](../examples/starfield/episode.txt) and [schedule](../examples/starfield/schedule.csv) into a new project. Replace the example address with the one Lin will use to reply.
+> $mailpilot Invite Lin at lin@example.org as an L2 collaborator for 30 minutes. Send one invitation without attachments explaining how to reply and when access expires. Let her request and revise episode.txt and schedule.csv for episode 7 of Starfield Radio. Reply only in the invitation thread. Deliver the originals, revisions and requested copies of those two files. Ask me on the desktop before starting new tasks or changing models.
 
-> $mailpilot Invite Lin at lin@example.org as an L2 collaborator for 30 minutes. Send one invitation without attachments. Let her revise the existing episode description and schedule. Reply and return the revised TXT and CSV only in this thread. Ask me on the desktop before starting new tasks or changing models.
+Confirm the address, files, cutoff and scheduled checks before sending.
 
-Lin can reply “Move the premiere to Sunday at 19:30. Please update both files and send them back.” If she also asks for a script for the next episode, MailPilot asks you to approve the new work.
+**3. Have your friend reply in the invitation thread**
+
+Lin uses the invited address and writes above the quote. She sends each request separately and waits for the result before continuing.
+
+| Lin's reply | What she receives |
+| --- | --- |
+| Please send me the current episode description and schedule as they are. | Version `v1` with Saturday at 20:00 in both files |
+| Move the premiere to Sunday at 19:30. Update both files, keep everything else and send them back. | Version `v2` with the new time in both files |
+| `/files` | The two delivered versions and their task IDs |
+| `/resend v1` | Another copy of both Saturday originals. The revision stays available. |
+
+If several tasks match, include the task ID from `/files` in the resend request. Lin can check progress at any time during the session with `/status`.
+
+**4. Review requests and end the session**
+
+If Lin asks for a script for the next episode, MailPilot holds the new request for your decision. Use `$mailpilot /dashboard` in the private project conversation to review progress and pending approvals.
+
+After 30 minutes, MailPilot stops accepting new requests and finishes accepted work by default. To end early, say “Stop MailPilot for this project now and confirm schedule removal.”
 
 #### Example requests
 
@@ -199,9 +235,9 @@ Lin can reply “Move the premiere to Sunday at 19:30. Please update both files 
 
 | Setting | Default |
 | --- | --- |
-| Access | 8 hours for personal use, 4 hours for guests. A reminder goes out 15 minutes before expiry. |
+| Access | 4 hours for guests, 8 hours for personal use. A reminder goes out 15 minutes before expiry. |
 | Mail checks | Balanced checks every 1–15 minutes. Options include fast (1–3), economy (5–30) and fixed intervals. |
-| Progress | Every 30 minutes for personal work and every 15 minutes for guest work |
+| Progress | Every 15 minutes for guest work and every 30 minutes for personal work |
 | Waiting for a reply | Progress reports pause. MailPilot sends at most one reminder after 30 minutes. |
 
 MailPilot checks less often when idle and more often near deadlines. Quiet hours delay routine notices. You can set daily hours, a task limit, a grace period or ongoing access.
@@ -236,6 +272,18 @@ Send `/models`, then request `/model MODEL_ID` or `/effort high` for one task or
 | `full` | Guests can choose any combination the host supports |
 
 Changes affect the whole target Codex conversation. Use a separate conversation to keep development settings intact. MailPilot records the original settings, verifies active values before showing them in mail and restores the originals at the end. If the host cannot switch or the owner has changed settings, MailPilot asks the owner to review them on the desktop.
+
+### Personal email
+
+When you're away from your computer, personal mode lets you continue your own work by email.
+
+**Two independent mailboxes** work best. Connect your work Gmail to Codex. Authorize a verification email to your personal mailbox, such as a second Gmail, Outlook, 163 or QQ account. Reply within 30 minutes with just the code above the quote. Confirm the binding on the desktop. If Gmail hides the code, MailPilot checks the addresses, original message reference and email authentication. Confirm that you sent the reply and agree to use that evidence.
+
+**Two aliases on the same Google account** share a mailbox. Use the primary Gmail address as both sender and sole recipient and keep group mode off.
+
+Start a personal session from the desktop and reply to the welcome message. You can use the [same two files](#first-session) to practice editing and requesting earlier versions.
+
+> $mailpilot Start a 30-minute personal session with my verified mailbox. Send one welcome email without attachments. Reply only in that thread. Deliver the episode description as TXT and the schedule as CSV. Summarize here when done.
 
 ### Troubleshooting
 
